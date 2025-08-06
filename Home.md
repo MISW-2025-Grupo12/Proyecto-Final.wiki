@@ -1,1 +1,1 @@
-[Tablero del proyecto](https://4501-medi-supply.atlassian.net/jira/software/projects/SCRUM/boards/1)
+[Tablero del proyecto](https://4501-medi-supply.atlassian.net/jira/software/projects/SCRUM/summary)
