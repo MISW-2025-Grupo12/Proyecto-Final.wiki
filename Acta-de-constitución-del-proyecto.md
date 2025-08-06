@@ -29,3 +29,29 @@
     <td>30 de noviembre de 2025</td>
   </tr>
 </table>
+
+# Definición del problema
+
+# Definición de los objetivos
+
+| Objectivos | Criterios de evaluación de los objetivos |
+| ---------- | ---------------------------------------- |
+|            |                                          |
+
+# Alcance
+
+| Dentro del alcance | Fuera del alcance |
+| ------------------ | ----------------- |
+|                    |                   |
+
+# Suposiciones
+
+# Restricciones
+
+- Tiempo: 8 semanas de diseño y definición y 8 semanas de implementación
+
+# Factores generales de riesgo
+
+# Interesados
+
+# Hitos principales
