@@ -1,1 +1,3 @@
 [Tablero del proyecto](https://4501-medi-supply.atlassian.net/jira/software/projects/SCRUM/summary)
+
+[Acta de constitución del proyecto](https://uniandes-my.sharepoint.com/:w:/g/personal/jn_malagon_uniandes_edu_co/EfNyCQstCLtNtZI6_GYoQwcBkBgCJmBefAKhoV2TPHaHtw?e=aKpG0I)
