@@ -39,7 +39,7 @@ Actualmente enfrenta múltiples problemas críticos en su cadena de suministro:
 
 
 # f. Modelo de contexto
-
+<img width="840" height="467" alt="MediSupply-contexto drawio" src="https://github.com/user-attachments/assets/39b540be-3fdd-44f5-b6fc-8f4f85ea8fa6" />
 
 # g. Modelo de dominio
 
