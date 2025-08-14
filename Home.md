@@ -6,4 +6,4 @@
 * [Documento de alcance](https://uniandes-my.sharepoint.com/:w:/g/personal/jn_malagon_uniandes_edu_co/Ee3yc-7Hp4JJr4E2cUKdOPoB8oMqchkE19ahmyq80oseNQ?e=AbEwLQ)
 * Hoja de trabajo
 * Estrategia de pruebas
-* [Visión de arquitectura](./Semana2-Vision-Arquitectura)
+* [Visión de arquitectura](./Vision-Arquitectura)
