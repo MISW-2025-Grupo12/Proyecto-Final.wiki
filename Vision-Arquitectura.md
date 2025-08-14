@@ -25,7 +25,7 @@ Actualmente enfrenta múltiples problemas críticos en su cadena de suministro:
 # Riesgos
 | Riesgo | Descripción / Detalle | Consecuencia | Plan de respuesta | Responsable |
 |---|---|---|---|---|
-| Retrasos por falta de datos de negocio | Demoras en la entrega de datos de inventarios, proveedores y clientes necesarios para pruebas y modelado | Aplazamiento de validaciones e iteraciones del prototipo | Solicitar y acordar entrega de datos mock antes de semana 4 | Equipo de QA |
+| Retrasos por falta de datos de negocio | Demoras en la entrega de datos de inventarios, proveedores y clientes necesarios para pruebas y modelado | Aplazamiento de validaciones e iteraciones del prototipo | Solicitar y acordar entrega de datos mock duramte semana 4 o 5| Equipo de QA |
 | Cambios de alcance en mitad del proyecto | Solicitudes adicionales o modificaciones no previstas después de la semana 2 | Retraso en entregables y sobrecarga del equipo | Congelar alcance del prototipo en semana 2; documentar cambios para fases futuras | Gerente de proyecto |
 | Fallas técnicas en infraestructura | Errores o caídas en servidores, red o servicios en la nube durante el desarrollo o pruebas | Indisponibilidad del sistema en momentos críticos | Configurar entornos redundantes; ejecutar pruebas de carga y resiliencia | Arquitecto de software |
 | Baja disponibilidad del cliente | Dificultad para agendar reuniones y obtener retroalimentación o aprobaciones | Decisiones tardías que retrasan el desarrollo | Establecer reuniones semanales fijas con suplentes autorizados | Gerente de proyecto |
