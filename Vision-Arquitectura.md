@@ -31,3 +31,19 @@ Actualmente enfrenta múltiples problemas críticos en su cadena de suministro:
 | Baja disponibilidad del cliente | Dificultad para agendar reuniones y obtener retroalimentación o aprobaciones | Decisiones tardías que retrasan el desarrollo | Establecer reuniones semanales fijas con suplentes autorizados | Gerente de proyecto |
 | Riesgo en cadena de frío no simulado | Imposibilidad de replicar escenarios reales de transporte y almacenamiento con temperatura controlada | Validaciones incompletas de procesos críticos | Documentar supuestos y plan de integración futura con hardware y sensores IoT | Líder técnico |
 | Alta dependencia entre servicios internos y externos | Fallos en un servicio pueden impactar a otros módulos de la solución | Interrupciones en cascada en la operación | Diseñar arquitectura desacoplada y resiliente con aislamiento de fallos | Arquitecto de software |
+
+# d. Restricciones de negocio y tecnología
+
+
+# e. Esfuerzo estimado
+
+
+# f. Modelo de contexto
+
+
+# g. Modelo de dominio
+
+
+# h. Modelo de componentes
+
+# i. Modelo de despliegue
