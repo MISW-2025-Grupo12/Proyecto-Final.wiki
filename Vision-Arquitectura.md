@@ -1,4 +1,4 @@
-# Problema de negocio a resolver
+# a. Problema de negocio a resolver
 MediSupply es una empresa multinacional dedicada a la distribución de insumos médicos, medicamentos de alta complejidad y equipos biomédicos en Colombia, Perú, Ecuador y México.  
 Actualmente enfrenta múltiples problemas críticos en su cadena de suministro:
 
@@ -11,7 +11,7 @@ Actualmente enfrenta múltiples problemas críticos en su cadena de suministro:
 - Promesas de entrega incumplidas por falta de información actualizada al equipo comercial.
 - Ineficiencias en la planificación de rutas y entregas fuera de los tiempos comprometidos.
 
-# Objetivos de los skateholdres
+# b. Objetivos de los skateholdres
 
 | Stakeholder | Objetivos |
 |-------------|-----------|
@@ -22,7 +22,7 @@ Actualmente enfrenta múltiples problemas críticos en su cadena de suministro:
 | **Fuerza de Ventas y Clientes Institucionales** | - Acceder a inventario en tiempo real desde la aplicación móvil.<br>- Registrar y dar seguimiento a pedidos con trazabilidad completa.<br>- Visualizar y reordenar productos frecuentes de forma ágil y segura. |
 
 
-# Riesgos
+# c. Riesgos
 | Riesgo | Descripción / Detalle | Consecuencia | Plan de respuesta | Responsable |
 |---|---|---|---|---|
 | Retrasos por falta de datos de negocio | Demoras en la entrega de datos de inventarios, proveedores y clientes necesarios para pruebas y modelado | Aplazamiento de validaciones e iteraciones del prototipo | Solicitar y acordar entrega de datos mock duramte semana 4 o 5| Equipo de QA |
