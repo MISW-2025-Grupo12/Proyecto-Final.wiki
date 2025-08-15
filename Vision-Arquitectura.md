@@ -56,7 +56,7 @@ Actualmente enfrenta múltiples problemas críticos en su cadena de suministro:
 <img width="840" height="467" alt="MediSupply-contexto drawio" src="https://github.com/user-attachments/assets/39b540be-3fdd-44f5-b6fc-8f4f85ea8fa6" />
 
 # g. Modelo de dominio
-<img width="1201" height="681" alt="MediSupply-dominio drawio" src="https://github.com/user-attachments/assets/ca8b1c09-3869-4bde-82b8-81eca33a0f8c" />
+<img alt="MediSupply-dominio drawio" src="https://github.com/user-attachments/assets/ca8b1c09-3869-4bde-82b8-81eca33a0f8c" />
 
 # h. Modelo de componentes
 <img alt="Diagrama de Componentes MediSupply" src="https://github.com/user-attachments/assets/4431f724-87b2-4982-adec-3c14330886ad" />
