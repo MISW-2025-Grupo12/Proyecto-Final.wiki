@@ -34,6 +34,20 @@ Actualmente enfrenta múltiples problemas críticos en su cadena de suministro:
 
 # d. Restricciones de negocio y tecnología
 
+### Restricciones de Negocio
+- El equipo de trabajo no puede ser de más de 4 personas
+- La primera versión del producto se debe desarrollar en 8 semanas una vez se haya finalizado el diseño de la arquitectura
+- El prototipo debe demostrarse en 16 semanas totales (8 de diseño + 8 de desarrollo). No hay margen para extensiones.
+- El proceso de compras debe cumplir con normativas de los entes regulatorios de sanidad en todos los países operados.
+
+
+### Restricciones de Tecnología
+
+- Las tecnologías a usar en la implementación son: Flask con Python para los componentes de back-end, Angular para el front-end, y Kotlin para la aplicación móvil de Android.
+- Se debe usar AWS como plataforma de la nube para alojar los componentes necesarios.
+- Se deben adoptar estrategias de CI/CD para realizar despliegues frecuentes sin downtime.
+- Se debe usar la estrategia de branching Gitflow para llevar a cabo la integración de los cambios en los repositorios de código. 
+
 
 # e. Esfuerzo estimado
 
