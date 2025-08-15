@@ -46,4 +46,6 @@ Actualmente enfrenta múltiples problemas críticos en su cadena de suministro:
 
 # h. Modelo de componentes
 
+
 # i. Modelo de despliegue
+<img width="1489" height="1335" alt="Diagrama Despliegue Medisupply" src="https://github.com/user-attachments/assets/09ad015e-a672-4e3a-84fb-fcce410d73c4" />
