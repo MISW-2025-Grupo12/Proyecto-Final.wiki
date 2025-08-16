@@ -50,7 +50,9 @@ Actualmente enfrenta múltiples problemas críticos en su cadena de suministro:
 
 
 # e. Esfuerzo estimado
-
+* Sprint 1 - 2 semanas - 30 puntos de historia
+* Sprint 2 - 2 semanas - 30 puntos de historia
+* Sprint 3 - 3 semanas - 40 puntos de historia
 
 # f. Modelo de contexto
 <img width="840" height="467" alt="MediSupply-contexto drawio" src="https://github.com/user-attachments/assets/39b540be-3fdd-44f5-b6fc-8f4f85ea8fa6" />
