@@ -6,5 +6,5 @@
 ## [Semana 2](https://github.com/MISW-2025-Grupo12/Proyecto-Final/wiki#semana-2)
 * [Documento de alcance](https://uniandes-my.sharepoint.com/:b:/g/personal/jn_malagon_uniandes_edu_co/ERmGhZUGS69Hs84U_KWZscQBEoTR9YR5JmoFBEEGV4BaIQ?e=EZeYko) Requiere Acceso Uniandes
 * [Hoja de trabajo](https://github.com/MISW-2025-Grupo12/Proyecto-Final/wiki/Hoja-de-trabajo)
-* [Estrategia de pruebas](https://uniandes-my.sharepoint.com/:b:/g/personal/jn_malagon_uniandes_edu_co/EaYuUNg5bS9LjmuFNBx7SrMBXIBH4jWR2bd_MzGG8pPqCg?e=cgeLpH)
+* [Estrategia de pruebas](https://uniandes-my.sharepoint.com/:b:/g/personal/jn_malagon_uniandes_edu_co/EaYuUNg5bS9LjmuFNBx7SrMBXIBH4jWR2bd_MzGG8pPqCg?e=psIwSo)
 * [Visión de arquitectura](https://github.com/MISW-2025-Grupo12/Proyecto-Final/wiki/Vision-Arquitectura)
