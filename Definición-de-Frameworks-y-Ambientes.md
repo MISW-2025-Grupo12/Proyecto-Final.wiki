@@ -10,11 +10,12 @@
 * Pruebas Unitarias: JUnit framework de pruebas unitarias para Java
 * Pruebas E2E: Espresso pruebas de interfaz de usuario.
 * Internacionalización: Uso de strings.xml nativo de Kotlin
-## Ambiente Cloud Backend
-* Proveedor de Nube: Google Cloud Platform
-* Base de Datos: GCP RDS
-* Infraestructura de nube: Google Kubernetes Engine + Cloud Load Balancing 
+## Backend
 * Framework de desarrollo: Flask 2.x + Python 3.11 o superior.
 * Pruebas Unitarias: Pytest
 * Pruebas E2E: Pytest + SQLite + unittest.mock
 * Pruebas de Carga: Postman + Apache Jmeter
+## Cloud 
+* Proveedor de Nube: Google Cloud Platform
+* Base de Datos: GCP RDS
+* Infraestructura de nube: Google Kubernetes Engine + Cloud Load Balancing 
