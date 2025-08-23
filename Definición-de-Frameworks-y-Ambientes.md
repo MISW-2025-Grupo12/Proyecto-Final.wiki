@@ -24,5 +24,5 @@
 * Infraestructura de nube: Google Kubernetes Engine + Cloud Load Balancing 
 
 ## Ambientes 
-* Staging / QA
+* Staging / QA (Opcional)
 * Producción
