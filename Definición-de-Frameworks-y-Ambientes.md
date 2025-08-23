@@ -1,4 +1,3 @@
-## Framework de Pruebas
 
 ## Framework para componente WEB
 * Angular 20.0 o superior
