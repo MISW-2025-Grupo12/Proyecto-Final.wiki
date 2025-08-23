@@ -17,3 +17,4 @@
 * Framework de desarrollo: Flask 2.x + Python 3.11 o superior.
 * Pruebas Unitarias: Pytest
 * Pruebas E2E: Pytest + SQLite + unittest.mock
+* Pruebas de Carga: Postman + Apache Jmeter
