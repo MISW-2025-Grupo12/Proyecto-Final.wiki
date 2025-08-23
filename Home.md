@@ -7,3 +7,6 @@
 * [Hoja de trabajo](Hoja-de-trabajo)
 * [Estrategia de pruebas](https://uniandes-my.sharepoint.com/:b:/g/personal/jn_malagon_uniandes_edu_co/EaYuUNg5bS9LjmuFNBx7SrMBXIBH4jWR2bd_MzGG8pPqCg?e=uSBZIF) Requiere Acceso Uniandes
 * [Visión de arquitectura](./Vision-Arquitectura)
+
+# Semana 3
+* 
