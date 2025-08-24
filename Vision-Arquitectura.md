@@ -55,14 +55,15 @@ Actualmente enfrenta múltiples problemas críticos en su cadena de suministro:
 * Sprint 3 - 3 semanas - 40 puntos de historia
 
 # f. Modelo de contexto
-
+<img width="907" height="668" alt="MediSupply-contexto drawio_v2" src="https://github.com/user-attachments/assets/450ec8e8-88a2-4edf-a6d9-f9ad1ce03e75" />
 
 # g. Modelo de dominio
-<img alt="MediSupply-dominio drawio" src="https://github.com/user-attachments/assets/ca8b1c09-3869-4bde-82b8-81eca33a0f8c" />
+<img width="1592" height="770" alt="MediSupply-dominio drawio_V2" src="https://github.com/user-attachments/assets/ce3798ca-5ae6-4cd4-a48d-a0a0abe11c72" />
+
 
 # h. Modelo de componentes
 <img alt="Diagrama de Componentes MediSupply" src="https://github.com/user-attachments/assets/4431f724-87b2-4982-adec-3c14330886ad" />
-<img width="907" height="668" alt="MediSupply-contexto drawio_v2" src="https://github.com/user-attachments/assets/450ec8e8-88a2-4edf-a6d9-f9ad1ce03e75" />
+
 
 # i. Modelo de despliegue
 <img alt="Diagrama Despliegue Medisupply" src="https://github.com/user-attachments/assets/09ad015e-a672-4e3a-84fb-fcce410d73c4" />
