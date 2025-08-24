@@ -10,4 +10,5 @@
 
 # Semana 3
 * [Velocidad del Equipo](Velocidad-del-Equipo)
+* [Priorización de Tareas por Sprint](Priorización-de-Tareas)
 * [Definición de Frameworks y Ambientes](Definición-de-Frameworks-y-Ambientes)
