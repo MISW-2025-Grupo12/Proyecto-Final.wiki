@@ -16,6 +16,8 @@
 
 **ASR:** `Como` proveedor, `cuando` cree un nuevo perfil en el sistema `dado que` la plataforma opera en condiciones normales `quiero` que toda la información registrada se almacene de manera segura, con confidencialidad y protección frente a accesos no autorizados `para` garantizar la privacidad de mis datos y evitar la pérdida o exposición de información sensible. `Esto debe suceder` el 100% de las veces.
 
+**Prioridad:** 9
+
 ----
 **Fuente:** `proveedor`  
 
@@ -30,6 +32,8 @@
 **Medida de respuesta:** `evitar alteraciones, pérdidas o exposición no autorizada de información crítica sobre mis productos el 100% de las veces.`  
 
 **ASR:** `Como` proveedor, `cuando` registre y cargue la información de mis productos en el sistema `dado que` la plataforma opera en condiciones normales `quiero` que los datos asociados a cada producto se almacenen y transmitan de forma segura, garantizando confidencialidad, integridad y acceso controlado `para` evitar alteraciones, pérdidas o exposición no autorizada de información crítica sobre mis productos. `Esto debe suceder` el 100% de las veces.  
+
+**Prioridad:** 8
 
 ## Escenarios para favorecer la integración
 
@@ -47,6 +51,8 @@
 
 **ASR:** `Como` vendedor, `cuando` diseñe y guarde un plan de venta `dado que` la plataforma opera en condiciones normales `quiero` que el sistema integre de forma confiable los servicios involucrados en este proceso mediante APIs y eventos de dominio `para` asegurar la interoperabilidad, consistencia de datos y coordinación de reservas/dispachos sin errores entre dominios. `Esto debe suceder` el 100% de las veces.  
 
+**Prioridad:** 8
+
 ----
 
 **Fuente:** `administrador de MediSupply`  
@@ -62,6 +68,8 @@
 **Medida de respuesta:** `que las actualizaciones se apliquen consistentemente a todos los módulos afectados (compras, ventas, inventario) sin interrumpir operaciones en ≤ 10 horas/hombre por producto o lote de productos afectados.`  
 
 **ASR:** `Como` administrador de MediSupply, `cuando` se recibe un cambio en las regulaciones tributarias o legales para un producto en un país específico `dado que` la plataforma opera en condiciones normales `quiero` que el sistema permita actualizar las condiciones legales y tributarias de un producto en un país de manera ágil y confiable `para` que las actualizaciones se apliquen consistentemente a todos los módulos afectados (compras, ventas, inventario) sin interrumpir operaciones. `Esto debe suceder` en ≤ 10 horas/hombre por producto o lote de productos afectados.  
+
+**Prioridad:** 3
 
 
 ## Escenarios para favorecer la confidencialidad
@@ -80,6 +88,8 @@
 
 **ASR:** `Como` vendedor, `cuando` consulte los productos y sus ubicaciones en las bodegas del sistema `dado que` la plataforma opera en condiciones normales `quiero` que la información de localización (cantidades, bodegas asignadas y movimientos de inventario) se mantenga confidencial y accesible unicamente para usuarios autorizados `para` evitar que usuarios no autorizados accedan a información sensible sobre disponibilidad, inventario y ubicación de estos productos. `Esto debe suceder` el 100% de las veces.  
 
+**Prioridad:** 7
+
 ----
 
 **Fuente:** `cliente institucional de MediSupply`  
@@ -96,6 +106,8 @@
 
 **ASR:** `Como` cliente institucional de MediSupply, `cuando` acceda a la plataforma para consultar mis pedidos `dado que` la plataforma opera en condiciones normales `quiero` que solo pueda ver información relacionada con mi propia institución `para` proteger la privacidad de mis datos y evitar accesos no autorizados a información de otras entidades. `Esto debe suceder` el 100% de las veces.  
 
+**Prioridad:** 2
+
 ## Escenarios para favorecer la disponibilidad
 
 **Fuente:** `vendedor`  
@@ -110,7 +122,9 @@
 
 **Medida de respuesta:** `tener registro de las visitas el 99.99 % de las veces.`  
 
-**ASR:** `Como` vendedor, `cuando` requiera registrar una visita `dado que` el sistema opera en condición normal `quiero` que el sistema permita introducir novedades, datos del cliente que me atendió, pedidos, imágenes y videos `para` tener registro de las visitas. `Esto debe suceder` el 99.99 % de las veces.  
+**ASR:** `Como` vendedor, `cuando` requiera registrar una visita `dado que` el sistema opera en condición normal `quiero` que el sistema permita introducir novedades, datos del cliente que me atendió, pedidos, imágenes y videos `para` tener registro de las visitas. `Esto debe suceder` el 99.99 % de las veces. 
+
+**Prioridad:** 8 
 
 ----
 
@@ -128,6 +142,8 @@
 
 **ASR:** `Como` vendedor, `cuando` requiera consultar la ruta de visitas por fecha `dado que` el sistema opera en condición normal `quiero` que el sistema muestre el listado de clientes y direcciones asignadas para la fecha seleccionada `para` permitir que el vendedor visualice su agenda y planifique eficientemente su recorrido. `Esto debe suceder` en menos de 2 segundos el 100% de las veces.  
 
+**Prioridad:** 8
+
 ## Escenarios para favorecer la escalabilidad
 
 **Fuente:** `servicio de ventas`  
@@ -143,6 +159,8 @@
 **Medida de respuesta:** `el sistema debe procesar el 100% de los pedidos en un periodo máximo de una hora.`  
 
 **ASR:** `Como` servicio de ventas, `cuando` se requiera procesar hasta 400 pedidos simultáneamente `dado que` el sistema opera bajo condiciones de alta demanda `quiero` que los pedidos sean procesados correctamente y sin pérdidas de información `para` que puedan ser gestionados eficientemente por los equipos de ventas y logística. `Esto debe suceder` procesando el 100% de los pedidos en un periodo máximo de una hora.  
+
+**Prioridad:** 6
 
 ----
 
@@ -160,6 +178,8 @@
 
 **ASR:** `Como` vendedor, `cuando` cree un pedido con uno o varios productos `dado que` la plataforma opera en picos de demanda `quiero` que el sistema escale y propague en tiempo real las actualizaciones de inventario y del catálogo a todos los canales de consulta `para` mantener una experiencia fluida, evitar la sobreventa y garantizar que la disponibilidad y los precios visibles sean siempre actuales. `Esto debe suceder` el 100% de las veces durante periodos continuos de al menos una hora.  
 
+**Prioridad:** 4
+
 ## Escenarios para favorecer la latencia
 
 **Fuente:** `sistema de generación de ruta`  
@@ -175,6 +195,8 @@
 **Medida de respuesta:** `el cálculo debe completarse en menos de 3 segundos el 100% de las veces.`  
 
 **ASR:** `Como` sistema de generación de ruta, `cuando` se alcance la hora programada para realizar el cálculo de rutas `dado que` el sistema opera bajo condiciones de carga normal `quiero` que se calcule la ruta óptima considerando prioridad clínica, distancia y tipo de producto `para` garantizar entregas oportunas mediante la selección de rutas eficientes. `Esto debe suceder` en menos de 3 segundos el 100% de las veces.  
+
+**Prioridad:** 8
 
 ----
 
@@ -192,4 +214,5 @@
 
 **ASR:** `Como` vendedor, `cuando` requiera consultar el listado de clientes `dado que` el sistema opera en condición normal `quiero` que el sistema muestre los clientes de forma ordenada y con opciones de filtrado `para` permitir visualizar el estado de uno o varios clientes de manera rápida y clara. `Esto debe suceder` mostrando el 100% de los clientes en menos de 2 segundos.  
 
+**Prioridad:** 10
 
