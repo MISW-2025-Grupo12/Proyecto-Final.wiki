@@ -9,4 +9,5 @@
 * [Visión de arquitectura](./Vision-Arquitectura)
 
 # Semana 3
+* [Velocidad del Equipo](Velocidad-del-Equipo)
 * [Definición de Frameworks y Ambientes](Definición-de-Frameworks-y-Ambientes)
