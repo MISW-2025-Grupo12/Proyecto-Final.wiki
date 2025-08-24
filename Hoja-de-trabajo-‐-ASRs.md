@@ -1,5 +1,7 @@
 # Hoja de trabajo de escenarios de calidad
 
+A continuación se presentan los escenarios de calidad. Cada uno corresponde favorece un atributo de calidad. Al final de cada escenario, se presenta el nivel de prioridad, y la historia de usuario relacionada en el backlog que busca cumplir el escenario de calidad según corresponda. De acuerdo a las recomendaciones, solo se asignaron historias de usuario a los escenarios de calidad prioritarios (prioridad mayor a 7). 
+
 ## Escenarios para favorecer la seguridad
 
 **Fuente:** `proveedor`	
@@ -18,6 +20,8 @@
 
 **Prioridad:** 9
 
+**Historia de usuario relacionada**: [Registro de proveedor](https://4501-medi-supply.atlassian.net/browse/SCRUM-100?atlOrigin=eyJpIjoiNzdmMmNmMDZkYzUxNDY5ZGFjYzMzZTI2ODNlYmNiNWEiLCJwIjoiaiJ9)
+
 ----
 **Fuente:** `proveedor`  
 
@@ -34,6 +38,8 @@
 **ASR:** `Como` proveedor, `cuando` registre y cargue la información de mis productos en el sistema `dado que` la plataforma opera en condiciones normales `quiero` que los datos asociados a cada producto se almacenen y transmitan de forma segura, garantizando confidencialidad, integridad y acceso controlado `para` evitar alteraciones, pérdidas o exposición no autorizada de información crítica sobre mis productos. `Esto debe suceder` el 100% de las veces.  
 
 **Prioridad:** 8
+
+**Historia de usuario relacionada**: [Cargar producto individual](https://4501-medi-supply.atlassian.net/browse/SCRUM-102?atlOrigin=eyJpIjoiZGRiNmQxMWQzOWVhNGQxMmEzM2M4OTQ2NTNjZWU3ZjgiLCJwIjoiaiJ9)
 
 ## Escenarios para favorecer la integración
 
@@ -52,6 +58,9 @@
 **ASR:** `Como` vendedor, `cuando` diseñe y guarde un plan de venta `dado que` la plataforma opera en condiciones normales `quiero` que el sistema integre de forma confiable los servicios involucrados en este proceso mediante APIs y eventos de dominio `para` asegurar la interoperabilidad, consistencia de datos y coordinación de reservas/dispachos sin errores entre dominios. `Esto debe suceder` el 100% de las veces.  
 
 **Prioridad:** 8
+
+**Historia de usuario relacionada**: [Creación de planes de venta](https://4501-medi-supply.atlassian.net/browse/SCRUM-150?atlOrigin=eyJpIjoiMjQ2ZGEyOTg4NTkwNGIwN2I3Njk1ZTMwMTg4NGQ5N2EiLCJwIjoiaiJ9)
+
 
 ----
 
@@ -90,6 +99,8 @@
 
 **Prioridad:** 7
 
+**Historia de usuario relacionada**: [Localización de producto en bodega](https://4501-medi-supply.atlassian.net/browse/SCRUM-111?atlOrigin=eyJpIjoiMDI4MjlkYjk0MWIyNGE2NTg4NGRjZjA4NWIwODk1MzgiLCJwIjoiaiJ9)
+
 ----
 
 **Fuente:** `cliente institucional de MediSupply`  
@@ -126,6 +137,8 @@
 
 **Prioridad:** 8 
 
+**Historia de usuario relacionada**: [Registro de la visita de un cliente](https://4501-medi-supply.atlassian.net/browse/SCRUM-153?atlOrigin=eyJpIjoiNDM0NzUwZWI5MTFlNGFiYzg5NTNkMDhjODQxZTQwNzkiLCJwIjoiaiJ9)
+
 ----
 
 **Fuente:** `vendedor`  
@@ -144,6 +157,8 @@
 
 **Prioridad:** 8
 
+**Historia de usuario relacionada**: [Consultar ruta de visita de venta por fecha](https://4501-medi-supply.atlassian.net/browse/SCRUM-152?atlOrigin=eyJpIjoiNGU2NzJkMTE1NDdiNDc4Y2JlOGI5NzAzMzg2Njc4OGIiLCJwIjoiaiJ9)
+
 ## Escenarios para favorecer la escalabilidad
 
 **Fuente:** `servicio de ventas`  
@@ -160,7 +175,9 @@
 
 **ASR:** `Como` servicio de ventas, `cuando` se requiera procesar hasta 400 pedidos simultáneamente `dado que` el sistema opera bajo condiciones de alta demanda `quiero` que los pedidos sean procesados correctamente y sin pérdidas de información `para` que puedan ser gestionados eficientemente por los equipos de ventas y logística. `Esto debe suceder` procesando el 100% de los pedidos en un periodo máximo de una hora.  
 
-**Prioridad:** 6
+**Prioridad:** 7
+
+**Historia de usuario relacionada**: [Creación de un pedido en línea con consulta de inventario](https://4501-medi-supply.atlassian.net/browse/SCRUM-154?atlOrigin=eyJpIjoiMzBlYjg1N2I4YTc1NDU1NjhjNzljYjE0MmI1NjEyZGMiLCJwIjoiaiJ9)
 
 ----
 
@@ -198,6 +215,8 @@
 
 **Prioridad:** 8
 
+**Historia de usuario relacionada**: [Generación de Rutas de Entrega](https://4501-medi-supply.atlassian.net/browse/SCRUM-151?atlOrigin=eyJpIjoiZTk3ZWMwOTg4NmQ0NDA2MzkwMjJjNmNiMGU2NjdhMWYiLCJwIjoiaiJ9)
+
 ----
 
 **Fuente:** `vendedor`  
@@ -215,4 +234,6 @@
 **ASR:** `Como` vendedor, `cuando` requiera consultar el listado de clientes `dado que` el sistema opera en condición normal `quiero` que el sistema muestre los clientes de forma ordenada y con opciones de filtrado `para` permitir visualizar el estado de uno o varios clientes de manera rápida y clara. `Esto debe suceder` mostrando el 100% de los clientes en menos de 2 segundos.  
 
 **Prioridad:** 10
+
+**Historia de usuario relacionada**: [Consultar listado de clientes](https://4501-medi-supply.atlassian.net/browse/SCRUM-148?atlOrigin=eyJpIjoiYWY5YWE5ZmUzZDUwNGI3NWJjMjc3NjhhZmExNGM4MDUiLCJwIjoiaiJ9)
 
