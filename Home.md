@@ -9,7 +9,7 @@
 * [Visión de arquitectura](./Vision-Arquitectura)
 
 # Semana 3
-* [Escenarios de Calidad - ASR del Equipo](Hoja-de-trabajo-‐-ASRs)
+* [Escenarios de Calidad - ASR del Equipo](https://github.com/MISW-2025-Grupo12/Proyecto-Final/wiki/Hoja-de-trabajo#4-requisitos-de-calidad)
 * [Velocidad del Equipo](Velocidad-del-Equipo)
 * [Priorización de Tareas por Sprint](Priorización-de-Tareas)
 * [Definición de Frameworks y Ambientes](Definición-de-Frameworks-y-Ambientes)
