@@ -8,3 +8,10 @@
 * [Hoja de trabajo](https://github.com/MISW-2025-Grupo12/Proyecto-Final/wiki/Hoja-de-trabajo)
 * [Estrategia de pruebas](https://uniandes-my.sharepoint.com/:b:/g/personal/jn_malagon_uniandes_edu_co/EaYuUNg5bS9LjmuFNBx7SrMBXIBH4jWR2bd_MzGG8pPqCg?e=psIwSo)
 * [Visión de arquitectura](https://github.com/MISW-2025-Grupo12/Proyecto-Final/wiki/Vision-Arquitectura)
+
+## Semana 3
+* [Escenarios de Calidad - ASR del Equipo](https://github.com/MISW-2025-Grupo12/Proyecto-Final/wiki/Hoja-de-trabajo#4-requisitos-de-calidad)
+* [Velocidad del Equipo](Velocidad-del-Equipo)
+* [Priorización de Tareas por Sprint](Priorización-de-Tareas)
+* [Definición de Frameworks y Ambientes](Definición-de-Frameworks-y-Ambientes)
+* [Estrategia de pruebas semana 3](https://uniandes-my.sharepoint.com/:w:/r/personal/jn_malagon_uniandes_edu_co/Documents/Proyecto%20final%20-%20MediSupply/Semana%203/Estrategia%20de%20pruebas%20G12.docx?d=w7c282d1c28f34d2f9dd2984583be9ed8&csf=1&web=1&e=5wM7xa) Requiere acceso uniandes
