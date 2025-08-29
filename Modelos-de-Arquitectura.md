@@ -24,4 +24,6 @@
 
 **Vertex AI:** Servicio de inteligencia Artificial de GCP, cuenta con modelos pre-entrenados y planea usarse para la generación de recomendaciones.
 
-**Cloud Storage:** Este servicio permite almacenar el contenido estático, se utilzará para el almacenamiento de videos, imágenes y archivos csv. 
+**Cloud Storage:** Este servicio permite almacenar el contenido estático, se utilizará para el almacenamiento de videos, imágenes y archivos csv. 
+
+**Pub/Sub:** Servicio de mensajería asíncrona de GCP, se utilizará para el cargue masivo de productos y funcionalidades que deban ejecutarse de forma asíncrona.
