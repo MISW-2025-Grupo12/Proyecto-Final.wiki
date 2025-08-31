@@ -89,6 +89,8 @@
 | Elaboración | Grupo 12 |
 | Versión | 1.0 |
 
+<img width="752" height="602" alt="Informacion MediSupply drawio" src="https://github.com/user-attachments/assets/09de3fff-1b27-4a08-a0e8-1cbe05532eb5" />
+
 ## Usuarios
 | Vista | Información |
 |--------|------------|
