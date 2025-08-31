@@ -7,8 +7,9 @@
 
 | Titulo Experimento | Titulo |
 |--------|------------|
-| Propósito del experimento| Propósito |
-| Resultados esperados | Resultados|
+| Propósito del experimento| Manejo de fallas con CQRS + Sagas para disponibilidad |
+| Atributo de calidad | Disponibilidad |
+| Resultados esperados | Que los pedidos no queden en estados inconsistentes. Con Saga se espera que menos del 0.5% de los pedidos falle sin compensación, mientras que sin Saga la tasa de inconsistencia podría estar entre el 5–10%. |
 | Recursos requeridos | Recursos |
 | Elementos de arquitectura involucrados | Elementos|
 | Esfuerzo estimado | Esfuerzo |
