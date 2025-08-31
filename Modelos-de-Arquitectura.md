@@ -77,7 +77,8 @@
 | Elaboración | Grupo 12 |
 | Versión | 1.0 |
 
-<img width="2141" height="1134" alt="Diagrama en blanco - Página 1 (5)" src="https://github.com/user-attachments/assets/0d7371e8-a733-4b56-9e2f-e3ca98902976" />
+<img alt="Componentes Producto drawio" src="https://github.com/user-attachments/assets/31e49281-f9d6-4bd9-a97c-d72a30523645" />
+
 
 ## Logística
 | Vista | Componentes |
