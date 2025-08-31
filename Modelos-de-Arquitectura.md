@@ -32,23 +32,99 @@
 # Componentes y conectores
 
 ## Sistema completo
+| Vista | Componentes |
+|--------|------------|
+| Modelo | Componentes |
+| Estilo| Microservicios |
+| Elaboración | Grupo 12 |
+| Versión | 1.0 |
 
 ## Usuarios
+| Vista | Componentes |
+|--------|------------|
+| Modelo | Componentes |
+| Estilo| Microservicios |
+| Elaboración | Grupo 12 |
+| Versión | 1.0 |
+
+<img width="731" height="1101" alt="componentes y conectores srv usuarios drawio" src="https://github.com/user-attachments/assets/90f3d25f-c716-4595-bfe2-27d4da1b4c66" />
 
 ## Ventas
+| Vista | Componentes |
+|--------|------------|
+| Modelo | Componentes |
+| Estilo| Microservicios |
+| Elaboración | Grupo 12 |
+| Versión | 1.0 |
+
+<img width="1102" height="751" alt="Diagrama de componentes - Ventas drawio" src="https://github.com/user-attachments/assets/06f2e5e7-2ac1-4836-80cc-38db7e4ed037" />
 
 ## Productos
+| Vista | Componentes |
+|--------|------------|
+| Modelo | Componentes |
+| Estilo| Microservicios |
+| Elaboración | Grupo 12 |
+| Versión | 1.0 |
+
+<img width="2141" height="1134" alt="Diagrama en blanco - Página 1 (5)" src="https://github.com/user-attachments/assets/0d7371e8-a733-4b56-9e2f-e3ca98902976" />
 
 ## Logística
+| Vista | Componentes |
+|--------|------------|
+| Modelo | Componentes |
+| Estilo| Microservicios |
+| Elaboración | Grupo 12 |
+| Versión | 1.0 |
+
+<img width="732" height="612" alt="Diagrama_componentes_logistica" src="https://github.com/user-attachments/assets/b91c4ad7-f304-494c-92d2-665092873348" />
 
 # Información
 
 ## Sistema completo
+| Vista | Información |
+|--------|------------|
+| Modelo | Información|
+| Estilo| Microservicios |
+| Elaboración | Grupo 12 |
+| Versión | 1.0 |
 
 ## Usuarios
+| Vista | Información |
+|--------|------------|
+| Modelo | Información|
+| Estilo| Microservicios |
+| Elaboración | Grupo 12 |
+| Versión | 1.0 |
+
+<img width="582" height="401" alt="Informacion srv usuarios drawio" src="https://github.com/user-attachments/assets/818898e9-101f-420c-aeb7-b954629c483a" />
 
 ## Ventas
+| Vista | Información |
+|--------|------------|
+| Modelo | Información|
+| Estilo| Microservicios |
+| Elaboración | Grupo 12 |
+| Versión | 1.0 |
+
+<img width="672" height="492" alt="Diagrama de información - Ventas drawio" src="https://github.com/user-attachments/assets/f66fa6d3-e5aa-46f3-bb46-46e1c89c9c1c" />
 
 ## Productos
+| Vista | Información |
+|--------|------------|
+| Modelo | Información|
+| Estilo| Microservicios |
+| Elaboración | Grupo 12 |
+| Versión | 1.0 |
+
+<img width="2706" height="1622" alt="Diagrama en blanco - Página 1 (2)" src="https://github.com/user-attachments/assets/e52362d9-a680-4fc0-88e9-c10e05759160" />
 
 ## Logística
+| Vista | Información |
+|--------|------------|
+| Modelo | Información|
+| Estilo| Microservicios |
+| Elaboración | Grupo 12 |
+| Versión | 1.0 |
+
+<img width="792" height="664" alt="Diagrama_informacion_logistica" src="https://github.com/user-attachments/assets/09b59377-8a2f-4314-b214-3fafa92c4b01" />
