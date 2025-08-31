@@ -43,6 +43,12 @@
 
 ## Razonamiento sobre las decisiones de arquitectura tomadas en este modelo
 
+* Se tiene 4 servicios principales: usuarios, productos, ventas y logistia. Ellos se encargan de cumplir con los flujos y trabajos requeridos para entregar al interesado lo que requiere para que el negocio de MediSupply funcione.
+
+* La comunicación entre las aplicaciones cliente web y móvil se realiza de forma centralizada a traves de un API Gateway que distribuirá las peticiones de a cuerdo al servicio que corresponda. Además, el API Gateway se encargará de validar la validez y vigencia del token de autenticación y autorización generado por el servicio de usuarios.
+
+* Se incluyen algunos servicios externos que no necesariamente serán implementados en ninguno de los 4 servicios previamente mencionados, pero que sin embargo son necesarios para cumplir con los requerimientos de negocio.
+
 ## Usuarios
 | Vista | Componentes |
 |--------|------------|
