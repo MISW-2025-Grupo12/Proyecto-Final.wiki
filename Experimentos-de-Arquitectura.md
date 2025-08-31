@@ -57,10 +57,10 @@ Listado de componentes (microservicios) involucrados en el experimento
 
 ## Definir propósito del experimento
 
-| Titulo Experimento | Titulo |
+| Titulo Experimento | Manejo de fallas con CQRS + Sagas para disponibilidad |
 |--------|------------|
-| Propósito del experimento| Propósito |
-| Atributo de calidad | Atributo |
+| Propósito del experimento| Validar que la combinación de CQRS y Sagas permite mantener la disponibilidad del flujo de creación de pedidos incluso cuando se presentan fallas parciales en microservicios críticos (ej. Productos o Logística). |
+| Atributo de calidad | Disponibilidad |
 | Resultados esperados | Resultados |
 | Recursos requeridos | Recursos |
 | Elementos de arquitectura involucrados | Elementos|
