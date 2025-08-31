@@ -57,7 +57,7 @@
 | Elaboración | Grupo 12 |
 | Versión | 1.0 |
 
-<img width="731" height="1101" alt="componentes y conectores srv usuarios drawio" src="https://github.com/user-attachments/assets/90f3d25f-c716-4595-bfe2-27d4da1b4c66" />
+<img alt="componentes y conectores srv usuarios drawio" src="https://github.com/user-attachments/assets/90f3d25f-c716-4595-bfe2-27d4da1b4c66" />
 
 ## Ventas
 | Vista | Componentes |
@@ -67,7 +67,7 @@
 | Elaboración | Grupo 12 |
 | Versión | 1.0 |
 
-<img width="1102" height="751" alt="Diagrama de componentes - Ventas drawio" src="https://github.com/user-attachments/assets/06f2e5e7-2ac1-4836-80cc-38db7e4ed037" />
+<img  alt="Diagrama de componentes - Ventas drawio" src="https://github.com/user-attachments/assets/06f2e5e7-2ac1-4836-80cc-38db7e4ed037" />
 
 ## Productos
 | Vista | Componentes |
@@ -88,7 +88,7 @@
 | Elaboración | Grupo 12 |
 | Versión | 1.0 |
 
-<img width="732" height="612" alt="Diagrama_componentes_logistica" src="https://github.com/user-attachments/assets/b91c4ad7-f304-494c-92d2-665092873348" />
+<img alt="Diagrama_componentes_logistica" src="https://github.com/user-attachments/assets/b91c4ad7-f304-494c-92d2-665092873348" />
 
 # Información
 
@@ -100,7 +100,7 @@
 | Elaboración | Grupo 12 |
 | Versión | 1.0 |
 
-<img width="752" height="602" alt="Informacion MediSupply drawio" src="https://github.com/user-attachments/assets/09de3fff-1b27-4a08-a0e8-1cbe05532eb5" />
+<img  alt="Informacion MediSupply drawio" src="https://github.com/user-attachments/assets/09de3fff-1b27-4a08-a0e8-1cbe05532eb5" />
 
 ## Razonamiento sobre las decisiones de arquitectura tomadas en este modelo
 
@@ -116,7 +116,7 @@
 | Elaboración | Grupo 12 |
 | Versión | 1.0 |
 
-<img width="811" height="402" alt="Informacion srv usuarios drawio (1)" src="https://github.com/user-attachments/assets/91cdb439-16c2-49ef-a01a-563e83f7fbc5" />
+<img alt="Informacion srv usuarios drawio (1)" src="https://github.com/user-attachments/assets/91cdb439-16c2-49ef-a01a-563e83f7fbc5" />
 
 ## Ventas
 | Vista | Información |
@@ -126,7 +126,7 @@
 | Elaboración | Grupo 12 |
 | Versión | 1.0 |
 
-<img width="672" height="492" alt="Diagrama de información - Ventas drawio" src="https://github.com/user-attachments/assets/f66fa6d3-e5aa-46f3-bb46-46e1c89c9c1c" />
+<img alt="Diagrama de información - Ventas drawio" src="https://github.com/user-attachments/assets/f66fa6d3-e5aa-46f3-bb46-46e1c89c9c1c" />
 
 ## Productos
 | Vista | Información |
@@ -147,4 +147,4 @@
 | Elaboración | Grupo 12 |
 | Versión | 1.0 |
 
-<img width="792" height="664" alt="Diagrama_informacion_logistica" src="https://github.com/user-attachments/assets/09b59377-8a2f-4314-b214-3fafa92c4b01" />
+<img  alt="Diagrama_informacion_logistica" src="https://github.com/user-attachments/assets/09b59377-8a2f-4314-b214-3fafa92c4b01" />
