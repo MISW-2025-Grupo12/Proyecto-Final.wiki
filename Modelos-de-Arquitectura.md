@@ -135,7 +135,8 @@
 | Elaboración | Grupo 12 |
 | Versión | 1.0 |
 
-<img width="2706" height="1622" alt="Diagrama en blanco - Página 1 (2)" src="https://github.com/user-attachments/assets/e52362d9-a680-4fc0-88e9-c10e05759160" />
+<img alt="Diagrama de informacion Productos drawio" src="https://github.com/user-attachments/assets/ef637ba7-2dff-4c4d-94d9-5ae680c74910" />
+
 
 ## Logística
 | Vista | Información |
