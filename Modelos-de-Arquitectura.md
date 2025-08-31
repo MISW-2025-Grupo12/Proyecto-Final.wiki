@@ -6,9 +6,9 @@
 | Elaboración | Grupo 12 |
 | Versión | 1.0 |
 
-| Modelo | Convenciones |
-|--------|--------------|
-|<img alt="Diagrama de Despliegue Medisupply - Página 1 (1)" src="https://github.com/user-attachments/assets/cc93369e-dc59-4d06-8c62-8cb38221e484" />|<img width="300" height="850" alt="Diagrama de Despliegue Medisupply - Página 1 (3)" src="https://github.com/user-attachments/assets/945f5349-166c-4f2a-8fd1-16dde66a2e04" />|
+<img alt="Diagrama de Despliegue Medisupply - Página 1 (1)" src="https://github.com/user-attachments/assets/cc93369e-dc59-4d06-8c62-8cb38221e484" />
+
+<img width="300" height="850" alt="Diagrama de Despliegue Medisupply - Página 1 (3)" src="https://github.com/user-attachments/assets/945f5349-166c-4f2a-8fd1-16dde66a2e04" />
 
 ## Razonamiento sobre las decisiones de arquitectura tomadas en este modelo
 **Google Identity Platform:** Este servicio nos va a ayudar a autenticar los usuarios por medio de una cuenta de Google con oAuth 2.0. Su integración es sencilla, soporta millones de usuarios y mejora la experiencia de usuario.
