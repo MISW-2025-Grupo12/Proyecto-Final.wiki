@@ -10,7 +10,7 @@
 |--------|--------------|
 |<img alt="Diagrama de Despliegue Medisupply - Página 1 (1)" src="https://github.com/user-attachments/assets/cc93369e-dc59-4d06-8c62-8cb38221e484" />|<img width="300" height="850" alt="Diagrama de Despliegue Medisupply - Página 1 (3)" src="https://github.com/user-attachments/assets/945f5349-166c-4f2a-8fd1-16dde66a2e04" />|
 
-## Razonamiento sobre las decisiones de arquitectura tomadas en este modelo.
+## Razonamiento sobre las decisiones de arquitectura tomadas en este modelo
 **Google Identity Platform:** Este servicio nos va a ayudar a autenticar los usuarios por medio de una cuenta de Google con oAuth 2.0. Su integración es sencilla, soporta millones de usuarios y mejora la experiencia de usuario.
 
 **Cloud API Gateway:** Permite la autorización de usuarios a determinados microservicios, facilita el monitoreo de métricas de uso y errores centralizados, con este servicio no se necesita implementar autorización o validación de roles en cada microservicio.
@@ -40,6 +40,8 @@
 | Versión | 1.0 |
 
 <img alt="Diagrama de Componentes MediSupply" src="https://github.com/user-attachments/assets/4431f724-87b2-4982-adec-3c14330886ad" />
+
+## Razonamiento sobre las decisiones de arquitectura tomadas en este modelo
 
 ## Usuarios
 | Vista | Componentes |
@@ -92,6 +94,12 @@
 | Versión | 1.0 |
 
 <img width="752" height="602" alt="Informacion MediSupply drawio" src="https://github.com/user-attachments/assets/09de3fff-1b27-4a08-a0e8-1cbe05532eb5" />
+
+## Razonamiento sobre las decisiones de arquitectura tomadas en este modelo
+
+* El API Gateway es la puerta de entrada al sistema de MediSupply, este se encargara de enrutar la comunicación hacia los diferentes servicios de la aplicación mediante peticiones sincrónicas
+
+* Una vez las peticiones lleguen a los servicios, estos se comunicarán por medio del broker de mensajería, mediante el uso de comando y eventos, cada uno de los servicios se encargará de publicar los comandos que requiera y estará suscrito a los eventos necesarios para completar los flujos de trabajo de manera correcta, está comunicación se realizará de manera asíncrona
 
 ## Usuarios
 | Vista | Información |
