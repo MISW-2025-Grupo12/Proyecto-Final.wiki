@@ -102,7 +102,7 @@
 || Hipótesis de diseño |
 |--------|------------|
 | Punto de sensibilidad | El flujo de creación de pedido puede quedar inconsistente si un microservicio falla después de haber ejecutado pasos previos. |
-| Historia de arquitectura asociada | HA |
+| Historia de arquitectura asociada | SCRUM-77 Procesamiento confiable en carga estándar de pedidos. Como servicio de ventas, cuando procese 100 pedidos por minuto dado que el sistema opera en condiciones normales, quiero que los pedidos sean procesados correctamente y sin pérdida, para que puedan ser gestionados por los equipos de ventas y logística, y que esto suceda procesando el 100% de los pedidos. |
 | Nivel de incertidumbre | Incertidumbre |
 
 
