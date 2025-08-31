@@ -14,7 +14,7 @@
 || - Servicio de productos mock 
 || - Herramienta para analizar los resultado a partir de logs |
 | **Elementos de arquitectura involucrados** | Microservicios en Cloud Run, Cloud SQL (PostgreSQL), Memorystore (Redis), API Gateway, Pub/Sub |
-| **Esfuerzo estimado** | 48 horas hombre |
+| **Esfuerzo estimado** | 37 horas hombre |
 
 ## 2. Identificación del Punto de Sensibilidad
 
