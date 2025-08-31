@@ -115,7 +115,7 @@
 | Elaboración | Grupo 12 |
 | Versión | 1.0 |
 
-<img width="582" height="401" alt="Informacion srv usuarios drawio" src="https://github.com/user-attachments/assets/818898e9-101f-420c-aeb7-b954629c483a" />
+<img width="811" height="402" alt="Informacion srv usuarios drawio (1)" src="https://github.com/user-attachments/assets/91cdb439-16c2-49ef-a01a-563e83f7fbc5" />
 
 ## Ventas
 | Vista | Información |
