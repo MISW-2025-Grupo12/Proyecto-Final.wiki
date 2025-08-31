@@ -1,57 +1,88 @@
 # Experimento #1
-## Definir propósito del experimento
 
-| Titulo Experimento | Titulo |
+## 1. Propósito del Experimento
+
+| **Campo** | **Descripción** |
+|-----------|-----------------|
+| **Título del Experimento** | Evaluación de latencia en generación de prompts con CQRS en GCP |
+| **Propósito del experimento** | Validar que la implementación del patrón CQRS en GCP permite cumplir con el requisito de latencia (<3 segundos) en la construcción de prompts para recomendaciones de productos, integrando datos de múltiples microservicios distribuidos. |
+| **Atributo de calidad** | Latencia |
+| **Resultados esperados** | Confirmar que el tiempo total de construcción del prompt se mantiene bajo 3 segundos con servicios distribuidos en diferentes regiones de GCP. |
+| **Recursos requeridos** | - Cuenta de GCP con acceso a múltiples regiones 
+|| - Servicio de ventas mock 
+|| - Servicio de logistica mock
+|| - Servicio de productos mock 
+|| - Herramienta para analizar los resultado a partir de logs |
+| **Elementos de arquitectura involucrados** | Microservicios en Cloud Run, Cloud SQL (PostgreSQL), Memorystore (Redis), API Gateway, Pub/Sub |
+| **Esfuerzo estimado** | 48 horas hombre |
+
+## 2. Identificación del Punto de Sensibilidad
+
+| **Campo** | **Descripción** |
+|-----------|-----------------|
+| **Punto de sensibilidad** | La latencia en la integración de datos desde múltiples microservicios distribuidos en GCP para construir el prompt de recomendaciones |
+| **Historia de arquitectura asociada** | SCRUM-92: "Como vendedor, cuando requiera crear un pedido dado que el sistema opera bajo alta demanda (mas de 100 solicitudes x minuto)quiero que el sistema muestre recomendaciones con base a variables del contexto (Ubicación, perfil clínico, temporada del año, etc.) para incrementar la venta por pedido. Esto debe suceder sin que se superen los 3 segundos de respuesta." |
+| **Nivel de incertidumbre** | Intermedio (depende de la latencia de red entre regiones de GCP y del desempeño de Cloud SQL) |
+
+## 3. Patrones y Tácticas de Arquitectura
+
+| **Patrones de arquitectura asociados al experimento** | **Descripción** |
 |--------|------------|
-| Propósito del experimento| Propósito |
-| Atributo de calidad | Atributo |
-| Resultados esperados | Resultados |
-| Recursos requeridos | Recursos |
-| Elementos de arquitectura involucrados | Elementos|
-| Esfuerzo estimado | Esfuerzo |
+| CQRS (Command Query Responsibility Segregation) | Separación de las operaciones de lectura y escritura en modelos diferentes |
+| API Gateway | Punto único de entrada para gestionar y enrutar las solicitudes en GCP |
+| Microservicios | Maximiza la modularidad, la escalabilidad, y la independencia de los componentes. Cada servicio se puede desarrollar, desplegar y escalar de forma independiente. |
 
-## Identificación del punto de sensibilidad
-
-|| Hipótesis de diseño |
+| **Tácticas de arquitectura asociados al experimento** | **Descripción** |
 |--------|------------|
-| Punto de sensibilidad | Sensibilidad |
-| Historia de arquitectura asociada | HA |
-| Nivel de incertidumbre | Incertidumbre |
+| Prioritización de recursos | Asignar más recursos a las consultas de lectura para recomendaciones |
+| Cache de datos | Almacenar datos frecuentemente accedidos en Memorystore (Redis) para reducir latencia |
+| Compensación de latencia | Paralelizar llamadas a servicios usando Cloud Run con concurrencia |
 
+## 4. Identificación de Microservicios
 
-## Patrones y tácticas de arquitectura
-
-|Patrones de arquitectura asociados al experimento | Descripción |
-|--------|------------|
-|     |        |
-
-|Tácticas de arquitectura asociados al experimento | Descripción |
-|--------|------------|
-|     |        |
-
-## Identificación de microservicios
-Listado de componentes (microservicios) involucrados en el experimento
-| Conector | Comportamiento deseado en el experimento | Tecnología Asociada |
+| **Conector** | **Comportamiento deseado en el experimento** | **Tecnología Asociada** |
 |--------|------------|-----------------|
-|         |              |            |
+| Servicio de Productos | Proporcionar información de catálogo y disponibilidad en <500ms | Cloud Run, Cloud SQL |
+| Servicio de Ventas | Entregar historial de compras y preferencias en <500ms | Cloud Run, Cloud SQL |
+| Servicio de Logística | Proporcionar datos de inventario y tiempos de entrega en <500ms | Cloud Run, Memorystore |
+| Servicio de Usuarios | Entregar perfil del cliente y segmentación en <400ms | Cloud Run, Cloud SQL |
+| Servicio de Recomendaciones | Integrar datos y generar prompt en <1.2s | Cloud Run, Cloud SQL |
 
-## Ficha de resumen tecnológico
-| Tecnología asociada al experimento | Justificación |
+## 5. Ficha de Resumen Tecnológico
+
+| **Tecnología asociada al experimento** | **Justificación** |
 |--------|------------|
-| Lenguajes de programación | |
-| Plataforma de despliegue |  |
-| Bases de datos |  |
-| Herramientas de analisis|  |
-| Librerias |  |
-| Frameworks de desarrollo |  |
+| **Lenguajes de programación** | Python (Flask) - Alineado con restricciones técnicas del proyecto |
+| **Plataforma de despliegue** | GCP (Multi-región: us-central1, southamerica-east1) - Para distribución geográfica |
+| **Bases de datos** | Cloud SQL PostgreSQL (datos transaccionales), Memorystore Redis (cache) |
+| **Herramientas de analisis** | Cloud Monitoring, Cloud Trace para monitoreo de latencia y rendimiento |
+| **Librerias** | Redis-py (cache), SQLAlchemy (ORM), Google Cloud Client Libraries |
+| **Frameworks de desarrollo** | Flask (microframework ligero para APIs), Pytest (pruebas de rendimiento) |
+
+## 6. Configuración GCP Específica
+- **Regiones:** us-central1 (Iowa) y southamerica-east1 (São Paulo)
+- **Cloud SQL:** Instancia de PostgreSQL con réplica de lectura en segunda región
+- **Memorystore:** Instancia Redis para caché distribuido
+- **Cloud Run:** Despliegue de microservicios con auto-escalamiento
+- **Load Balancing:** Global Load Balancer para distribución de tráfico
+- **Monitoring:** Cloud Monitoring con métricas personalizadas de latencia
+
+## 7. Métricas de Evaluación
+- Latencia p95 en generación de prompts < 3 segundos
+- Tiempo de respuesta Cloud SQL < 200ms
+- Hit rate de Memorystore > 90%
+- Latencia cross-region < 150ms
 
 ## Distribución actividades del equipo
 | Integrante | Tareas a realizar | Esfuerzo estimado |
 |--------|------------|-----------------|
-| Sergio |              |            |
-| Nicolas |              |            |
-| Jairo |              |            |
-| Manuel |              |            |
+| Sergio | Desplegar infraestructura necesaria inicial, y definición de flujos CI/CD | 10 horas |
+| Nicolas | Desarrollar servicio de usuarios mock | 5 horas |
+| Nicolas | Ejecutar las pruebas desde Postman | 3 horas |
+| Jairo | Desarrollar servicio de inventario mock | 5 horas |
+| Jairo | Desarrollar servicio de logistica mock | 5 horas |
+| Manuel | Desarrollar servicio de ventas mock | 5 horas |
+| Manuel | Recopílar e interpretar de los resultados | 4 horas |
 
 # Experimento #2
 
