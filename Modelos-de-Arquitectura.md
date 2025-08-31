@@ -39,6 +39,8 @@
 | Elaboración | Grupo 12 |
 | Versión | 1.0 |
 
+<img alt="Diagrama de Componentes MediSupply" src="https://github.com/user-attachments/assets/4431f724-87b2-4982-adec-3c14330886ad" />
+
 ## Usuarios
 | Vista | Componentes |
 |--------|------------|
