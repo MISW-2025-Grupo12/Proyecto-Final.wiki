@@ -1,13 +1,14 @@
-## Despliegue
+# Despliegue
 | Vista | Despliegue |
 |--------|------------|
 | Modelo |Despliegue |
 | Estilo| Microservicios |
 | Elaboración | Grupo 12 |
 | Versión | 1.0 |
-<img alt="Diagrama de Despliegue Medisupply - Página 1 (1)" src="https://github.com/user-attachments/assets/cc93369e-dc59-4d06-8c62-8cb38221e484" />
 
-<img width="300" height="850" alt="Diagrama de Despliegue Medisupply - Página 1 (3)" src="https://github.com/user-attachments/assets/945f5349-166c-4f2a-8fd1-16dde66a2e04" />
+| Modelo | Convenciones |
+|--------|--------------|
+|<img alt="Diagrama de Despliegue Medisupply - Página 1 (1)" src="https://github.com/user-attachments/assets/cc93369e-dc59-4d06-8c62-8cb38221e484" />|<img width="300" height="850" alt="Diagrama de Despliegue Medisupply - Página 1 (3)" src="https://github.com/user-attachments/assets/945f5349-166c-4f2a-8fd1-16dde66a2e04" />|
 
 ## Razonamiento sobre las decisiones de arquitectura tomadas en este modelo.
 **Google Identity Platform:** Este servicio nos va a ayudar a autenticar los usuarios por medio de una cuenta de Google con oAuth 2.0. Su integración es sencilla, soporta millones de usuarios y mejora la experiencia de usuario.
@@ -27,3 +28,27 @@
 **Cloud Storage:** Este servicio permite almacenar el contenido estático, se utilizará para el almacenamiento de videos, imágenes y archivos csv. 
 
 **Pub/Sub:** Servicio de mensajería asíncrona de GCP, se utilizará para el cargue masivo de productos y funcionalidades que deban ejecutarse de forma asíncrona.
+
+# Componentes y conectores
+
+## Sistema completo
+
+## Usuarios
+
+## Ventas
+
+## Productos
+
+## Logística
+
+# Información
+
+## Sistema completo
+
+## Usuarios
+
+## Ventas
+
+## Productos
+
+## Logística
