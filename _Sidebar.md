@@ -18,3 +18,4 @@
 
 ## Semana 4
 * [Modelos de Arquitectura](https://github.com/MISW-2025-Grupo12/Proyecto-Final/wiki/Modelos-de-Arquitectura)
+* [Experimentos de arquitectura](https://github.com/MISW-2025-Grupo12/Proyecto-Final/wiki/Experimentos-de-Arquitectura)
