@@ -151,5 +151,5 @@ Listado de componentes (microservicios) involucrados en el experimento
 |--------|------------|-----------------|
 | Sergio | Definir diagrama y flujo de la Saga; modelar los pasos y compensaciones. | 10h |
 | Nicolas | Implementar microservicio de Ventas con CQRS y outbox. | 12h |
-| Jairo | Configurar Kafka y la integración con Productos y Logística. | 8h |
+| Jairo | Configurar RabbitMQ y la integración con Productos y Logística. | 8h |
 | Manuel | Preparar pruebas de carga con JMeter, recopilar métricas y documentar resultados. | 10h |
