@@ -93,8 +93,8 @@
 | Propósito del experimento| Validar que la combinación de CQRS y Sagas permite mantener la disponibilidad del flujo de creación de pedidos incluso cuando se presentan fallas parciales en microservicios críticos (ej. Productos o Logística). |
 | Atributo de calidad | Disponibilidad |
 | Resultados esperados |1) 0% de pedidos “colgados” (todo termina Confirmado o Cancelado con compensación). |
-| Recursos requeridos | 4 microservicios Flask (Ventas, Productos, Logística, Usuarios) en Cloud Run; Cloud SQL (PostgreSQL); Pub/Sub (o Kafka, ver nota abajo); Cloud Logging (métricas/tiempos por logs); JMeter para carga |
-| Elementos de arquitectura involucrados | Ventas (comandos, outbox, orquestador de la Saga), Productos (reserva/liberación de stock), Logística (planificar ruta / anular ruta), Usuarios (datos del cliente), Bus de eventos (Pub/Sub), Read model (tablas/vistas para consultas). |
+| Recursos requeridos | 4 microservicios Flask (Ventas, Productos, Logística, Usuarios) en **Docker**; **PostgreSQL** en Docker; **RabbitMQ** en Docker (bus de eventos); **JMeter** para pruebas de carga; logging a archivo/consola. |
+| Elementos de arquitectura involucrados | Ventas (CQRS + orquestador de Saga + outbox), Productos (reserva/liberación de stock), Logística (planificar/anular ruta), Usuarios (datos cliente), **RabbitMQ** (eventos), **PostgreSQL** (write-model, lecturas y outbox). |
 | Esfuerzo estimado | 1 semana, 8 horas/ hombre, total de 32 horas hombre.​ |
 
 ## Identificación del punto de sensibilidad
@@ -128,23 +128,22 @@ Idempotencia | Campo idempotency_key en Pedido y deduplicación en endpoints par
 Listado de componentes (microservicios) involucrados en el experimento
 | Conector | Comportamiento deseado en el experimento | Tecnología Asociada |
 |--------|------------|-----------------|
-Ventas → Productos (HTTP/REST) | POST /inventario/reservar (con idempotency_key). Responder 200 con reserva_id o error. Ventas reintenta con backoff ante timeout. | Flask en Cloud Run + requests
-Ventas → Logística (HTTP/REST) | POST /rutas/planificar (con pedido_id). Si falla, Saga ejecuta compensación. | Flask en Cloud Run
-Productos → Ventas (evento) | Emite StockReservado o ReservaFallida. Ventas escucha y continúa/compensa. | Pub/Sub (o Kafka)
-Logística → Ventas (evento) | Emite RutaPlanificada o RutaFallida. Ventas escucha y confirma/cancela. | Pub/Sub (o Kafka)
-Ventas → Bus de eventos | Publica PedidoCreado, PedidoConfirmado, PedidoCancelado (a partir de Outbox). | Worker Python + Pub/Sub
-Lecturas (CQRS) | Proyecciones simples en Postgres (vw_pedidos_estado) para el GET /pedidos/{id}. | Postgres (read-model simple)
+| Ventas → Productos | `POST /inventario/reservar` con idempotency_key; retries con backoff | Flask (REST) + requests |
+| Ventas → Logística | `POST /rutas/planificar`; si falla, compensación | Flask (REST) + requests |
+| Productos → Ventas | Emitir `StockReservado` / `ReservaFallida` | **RabbitMQ** (producer) |
+| Logística → Ventas | Emitir `RutaPlanificada` / `RutaFallida` | **RabbitMQ** (producer) |
+| Ventas → Event Bus | Publicar `PedidoCreado/Confirmado/Cancelado` desde **outbox** | **RabbitMQ** (worker Python) |
 
 ## Ficha de resumen tecnológico
 | Tecnología asociada al experimento | Justificación |
 |--------|------------|
 | **Lenguajes de programación** | Python (Flask) |
-| **Plataforma de despliegue** | GCP Cloud Run |
-| **Bases de datos** | Cloud SQL PostgreSQL (write-model y proyecciones de lectura, incluye tabla outbox) |
-| **Mensajería / Event Bus** | Pub/Sub para comunicación de eventos y coordinación de la Saga |
-| **Patrón Saga** | Orquestación en el microservicio de Ventas para manejar compensaciones |
-| **Herramientas de análisis** | JMeter para pruebas de carga y Cloud Logging para métricas |
-| **Librerías** | SQLAlchemy, google-cloud-pubsub, requests |
+| **Plataforma de ejecución** | **Docker Compose** (servicios y dependencias locales) |
+| **Bases de datos** | **PostgreSQL** (write-model, lecturas y tabla outbox) |
+| **Mensajería / Event Bus** | **RabbitMQ** (eventos de la Saga) |
+| **Patrón Saga** | Orquestación en Ventas para compensaciones |
+| **Herramientas de análisis** | **JMeter** o **Locust** (carga), logs a archivo/consola |
+| **Librerías** | SQLAlchemy, requests, **pika** (RabbitMQ), tenacity (retries) |
 | **Frameworks de desarrollo** | Flask |
 
 ## Distribución actividades del equipo
