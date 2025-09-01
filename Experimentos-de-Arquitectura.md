@@ -92,16 +92,16 @@
 |--------|------------|
 | Propósito del experimento| Validar que la combinación de CQRS y Sagas permite mantener la disponibilidad del flujo de creación de pedidos incluso cuando se presentan fallas parciales en microservicios críticos (ej. Productos o Logística). |
 | Atributo de calidad | Disponibilidad |
-| Resultados esperados | Que los pedidos no queden en estados inconsistentes. Con Saga se espera que menos del 0.5% de los pedidos falle, mientras que sin Saga la tasa de inconsistencia podría estar entre el 5–10%.  |
-| Recursos requeridos | 4 microservicios (Ventas, Productos, Logística, Usuarios), Event Bus (Kafka o RabbitMQ), base de datos Postgres para write-model, un motor de proyecciones (Postgres read replica), JMeter para pruebas de estrés. |
-| Elementos de arquitectura involucrados | Microservicios de Ventas, Productos, Logística, Event Bus, Outbox, Saga Orquestador. |
+| Resultados esperados |1) 0% de pedidos “colgados” (todo termina Confirmado o Cancelado con compensación). |
+| Recursos requeridos | 4 microservicios Flask (Ventas, Productos, Logística, Usuarios) en Cloud Run; Cloud SQL (PostgreSQL); Pub/Sub (o Kafka, ver nota abajo); Cloud Logging (métricas/tiempos por logs); JMeter para carga |
+| Elementos de arquitectura involucrados | Ventas (comandos, outbox, orquestador de la Saga), Productos (reserva/liberación de stock), Logística (planificar ruta / anular ruta), Usuarios (datos del cliente), Bus de eventos (Pub/Sub), Read model (tablas/vistas para consultas). |
 | Esfuerzo estimado | 1 semana, 8 horas/ hombre, total de 32 horas hombre.​ |
 
 ## Identificación del punto de sensibilidad
 
 || Hipótesis de diseño |
 |--------|------------|
-| Punto de sensibilidad | El flujo de creación de pedido puede quedar inconsistente si un microservicio falla después de haber ejecutado pasos previos. |
+| Punto de sensibilidad | El flujo “Crear pedido” puede quedar inconsistente si falla Productos o Logística luego de haber avanzado pasos previos. |
 | Historia de arquitectura asociada | SCRUM-77 Procesamiento confiable en carga estándar de pedidos. Como servicio de ventas, cuando procese 100 pedidos por minuto dado que el sistema opera en condiciones normales, quiero que los pedidos sean procesados correctamente y sin pérdida, para que puedan ser gestionados por los equipos de ventas y logística, y que esto suceda procesando el 100% de los pedidos. |
 | Nivel de incertidumbre | Incertidumbre |
 
@@ -110,37 +110,42 @@
 
 |Patrones de arquitectura asociados al experimento | Descripción |
 |--------|------------|
-| CQRS | Separar escrituras (comandos de creación/cancelación de pedidos) de lecturas (consultas de pedidos confirmados). |
-| Saga (orquestada) | Coordina la transacción distribuida del pedido con pasos y compensaciones: crear pedido → reservar stock → planificar ruta → confirmar/cancelar. |
-| Event-Driven Architecture | Comunicación por eventos entre Ventas, Productos y Logística para mantener el desacoplamiento. |
-| Outbox Pattern | Garantiza publicación confiable de eventos junto a la transacción local en cada servicio. |
+| CQRS | Comandos (crear/cancelar) separados de consultas (estado del pedido). Escritura en Postgres; lecturas desde vistas/consultas optimizadas. |
+| Saga (orquestada) | Ventas actúa como orquestador: CrearPedido → ReservarStock → PlanificarRuta → Confirmar. Si un paso falla: Compensación (CancelarPedido y LiberarStock). |
+| Event-Driven Architecture | Eventos de dominio en Pub/Sub (PedidoCreado, StockReservado, RutaPlanificada, PedidoCancelado). |
+| Outbox Pattern | Tabla outbox en Ventas/Productos: guardamos evento en la misma transacción que el cambio de estado; un worker publica a Pub/Sub para entrega confiable. |
 
 |Tácticas de arquitectura asociados al experimento | Descripción |
 |--------|------------|
-| Manejo de excepciones | Controlar fallas específicas de cada microservicio y propagarlas a la Saga. |
-| Rollback / Compensación | Cancelar pedidos y liberar stock cuando un paso falla. |
-| Checkpoints | Validar estados intermedios (ej. stock reservado) antes de continuar al siguiente paso. |
-| Retries con backoff | Reintentar operaciones críticas (ej. reserva de stock) con control de tiempos. |
+Manejo de excepciones | Capturar timeouts/errores de Productos/Logística y reportarlos a la Saga con el contexto del pedido.
+Rollback / Compensación | Si falla un paso, cancelar el pedido y liberar stock inmediatamente.
+Checkpoints | Validar estado intermedio antes de avanzar: no intentamos ruta si no hay StockReservado.
+Retries con backoff | Reintentos con espera creciente (máx. N) para operaciones remotas (reservar stock / planificar ruta).
+Idempotencia | Campo idempotency_key en Pedido y deduplicación en endpoints para evitar efectos duplicados durante reintentos.
+
 
 ## Identificación de microservicios
 Listado de componentes (microservicios) involucrados en el experimento
 | Conector | Comportamiento deseado en el experimento | Tecnología Asociada |
 |--------|------------|-----------------|
-| Ventas → Productos | Solicitud de reserva de stock. Si falla, se ejecuta compensación cancelando pedido. | REST + Kafka |
-| Ventas → Logística | Solicitud de planificación de ruta. Si falla, rollback de pedido y liberación de stock. | REST + Kafka |
-| Productos → Ventas | Evento de stock reservado o fallido. | Kafka |
-| Logística → Ventas | Evento de ruta planificada o fallida. | Kafka |
-| Ventas → Event Bus | Publicación de eventos de pedido (creado, confirmado, cancelado). | Outbox + Kafka |
+Ventas → Productos (HTTP/REST) | POST /inventario/reservar (con idempotency_key). Responder 200 con reserva_id o error. Ventas reintenta con backoff ante timeout. | Flask en Cloud Run + requests
+Ventas → Logística (HTTP/REST) | POST /rutas/planificar (con pedido_id). Si falla, Saga ejecuta compensación. | Flask en Cloud Run
+Productos → Ventas (evento) | Emite StockReservado o ReservaFallida. Ventas escucha y continúa/compensa. | Pub/Sub (o Kafka)
+Logística → Ventas (evento) | Emite RutaPlanificada o RutaFallida. Ventas escucha y confirma/cancela. | Pub/Sub (o Kafka)
+Ventas → Bus de eventos | Publica PedidoCreado, PedidoConfirmado, PedidoCancelado (a partir de Outbox). | Worker Python + Pub/Sub
+Lecturas (CQRS) | Proyecciones simples en Postgres (vw_pedidos_estado) para el GET /pedidos/{id}. | Postgres (read-model simple)
 
 ## Ficha de resumen tecnológico
 | Tecnología asociada al experimento | Justificación |
 |--------|------------|
-| Lenguajes de programación | Python  |
-| Plataforma de despliegue | GCP |
-| Bases de datos | PostgreSQL para write-model y proyecciones de lectura. |
-| Herramientas de análisis | JMeter |
-| Librerías | Dependencias de Flask |
-| Frameworks de desarrollo | Flask |
+| **Lenguajes de programación** | Python (Flask) |
+| **Plataforma de despliegue** | GCP Cloud Run |
+| **Bases de datos** | Cloud SQL PostgreSQL (write-model y proyecciones de lectura, incluye tabla outbox) |
+| **Mensajería / Event Bus** | Pub/Sub para comunicación de eventos y coordinación de la Saga |
+| **Patrón Saga** | Orquestación en el microservicio de Ventas para manejar compensaciones |
+| **Herramientas de análisis** | JMeter para pruebas de carga y Cloud Logging para métricas |
+| **Librerías** | SQLAlchemy, google-cloud-pubsub, requests |
+| **Frameworks de desarrollo** | Flask |
 
 ## Distribución actividades del equipo
 | Integrante | Tareas a realizar | Esfuerzo estimado |
