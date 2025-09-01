@@ -67,7 +67,7 @@
 ## Distribución actividades del equipo
 | Integrante | Tareas a realizar | Esfuerzo estimado |
 |--------|------------|-----------------|
-| Sergio | Creción de am | 10 horas |
+| Sergio | Definir diagrama y comandos y consultas, definir endpoints/colas de los microservicios. | 10 horas |
 | Nicolas | Desarrollar servicio de usuarios mock | 5 horas |
 | Nicolas | Ejecutar las pruebas desde Postman | 3 horas |
 | Jairo | Desarrollar servicio de inventario mock | 5 horas |
@@ -75,10 +75,6 @@
 | Manuel | Desarrollar servicio de ventas mock | 5 horas |
 | Manuel | Recopílar e interpretar de los resultados | 4 horas |
 
-| Sergio | Definir diagrama y comandos y consultas, definir endpoints/colas de los microservicios. | 10h |
-| Nicolas | Implementar microservicios de Ventas y Logística con CQRS. | 12h |
-| Jairo | Implementar servicios de usuarios y configurar RabbitMQ | 8h |
-| Manuel | Preparar pruebas de carga con JMeter, recopilar métricas y documentar resultados. | 10h |
 
 # Experimento #2
 
