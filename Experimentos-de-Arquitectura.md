@@ -4,85 +4,81 @@
 
 | **Campo** | **Descripción** |
 |-----------|-----------------|
-| **Título del Experimento** | Evaluación de latencia en generación de prompts con CQRS en GCP |
-| **Propósito del experimento** | Validar que la implementación del patrón CQRS en GCP permite cumplir con el requisito de latencia (<3 segundos) en la construcción de prompts para recomendaciones de productos, integrando datos de múltiples microservicios distribuidos. |
+| **Título del Experimento** | Evaluación de latencia en generación de prompts con CQRS |
+| **Propósito del experimento** | Validar que la implementación del patrón CQRS que permite cumplir con el requisito de latencia (<3 segundos) en la construcción de prompts para recomendaciones de productos, integrando datos de múltiples microservicios distribuidos. |
 | **Atributo de calidad** | Latencia |
-| **Resultados esperados** | Confirmar que el tiempo total de construcción del prompt se mantiene bajo 3 segundos con servicios distribuidos en diferentes regiones de GCP. |
-| **Recursos requeridos** | - Cuenta de GCP con acceso a múltiples regiones 
+| **Resultados esperados** | Confirmar que el tiempo total de construcción del prompt se mantiene bajo 3 segundos con servicios distribuidos. |
+| **Recursos requeridos** | - Ambiente de Docker con los servicios integrados 
 || - Servicio de ventas mock 
 || - Servicio de logistica mock
 || - Servicio de productos mock 
+|| - Servicio de usuarios mock 
 || - Herramienta para analizar los resultado a partir de logs |
-| **Elementos de arquitectura involucrados** | Microservicios en Cloud Run, Cloud SQL (PostgreSQL), Memorystore (Redis), API Gateway, Pub/Sub |
+| **Elementos de arquitectura involucrados** | Microservicios en ambiente de Docker, Base de datos local en PostgreSQL, RabbitMQ|
 | **Esfuerzo estimado** | 37 horas hombre |
 
 ## 2. Identificación del Punto de Sensibilidad
 
 | **Campo** | **Descripción** |
 |-----------|-----------------|
-| **Punto de sensibilidad** | La latencia en la integración de datos desde múltiples microservicios distribuidos en GCP para construir el prompt de recomendaciones |
+| **Punto de sensibilidad** | La latencia en la integración de datos desde múltiples microservicios para construir el prompt de recomendaciones |
 | **Historia de arquitectura asociada** | SCRUM-92: "Como vendedor, cuando requiera crear un pedido dado que el sistema opera bajo alta demanda (mas de 100 solicitudes x minuto)quiero que el sistema muestre recomendaciones con base a variables del contexto (Ubicación, perfil clínico, temporada del año, etc.) para incrementar la venta por pedido. Esto debe suceder sin que se superen los 3 segundos de respuesta." |
-| **Nivel de incertidumbre** | Intermedio (depende de la latencia de red entre regiones de GCP y del desempeño de Cloud SQL) |
+| **Nivel de incertidumbre** | Intermedio (depende de la implementación del patrón CQRS en los servicios involucrados). |
 
 ## 3. Patrones y Tácticas de Arquitectura
 
 | **Patrones de arquitectura asociados al experimento** | **Descripción** |
 |--------|------------|
 | CQRS (Command Query Responsibility Segregation) | Separación de las operaciones de lectura y escritura en modelos diferentes |
-| API Gateway | Punto único de entrada para gestionar y enrutar las solicitudes en GCP |
 | Microservicios | Maximiza la modularidad, la escalabilidad, y la independencia de los componentes. Cada servicio se puede desarrollar, desplegar y escalar de forma independiente. |
 
 | **Tácticas de arquitectura asociados al experimento** | **Descripción** |
 |--------|------------|
 | Prioritización de recursos | Asignar más recursos a las consultas de lectura para recomendaciones |
-| Cache de datos | Almacenar datos frecuentemente accedidos en Memorystore (Redis) para reducir latencia |
-| Compensación de latencia | Paralelizar llamadas a servicios usando Cloud Run con concurrencia |
+| Endpoint/colas de comandos | Definir los endopints/colas de acciones que ejecutan comandos (modifican datos en la aplicación) |
+| Endpoint/colas de consultas | Definir los endopints/colas de las acciones que ejecutan solamente consultas (no modifican datos en la aplicación) |
 
 ## 4. Identificación de Microservicios
 
 | **Conector** | **Comportamiento deseado en el experimento** | **Tecnología Asociada** |
 |--------|------------|-----------------|
-| Servicio de Productos | Proporcionar información de catálogo y disponibilidad en <500ms | Cloud Run, Cloud SQL |
-| Servicio de Ventas | Entregar historial de compras y preferencias en <500ms | Cloud Run, Cloud SQL |
-| Servicio de Logística | Proporcionar datos de inventario y tiempos de entrega en <500ms | Cloud Run, Memorystore |
-| Servicio de Usuarios | Entregar perfil del cliente y segmentación en <400ms | Cloud Run, Cloud SQL |
-| Servicio de Recomendaciones | Integrar datos y generar prompt en <1.2s | Cloud Run, Cloud SQL |
+| Servicio de Productos | Proporcionar información de catálogo y disponibilidad en <500ms | Docker, PostgreSQL |
+| Servicio de Ventas | Entregar historial de compras y preferencias en <500ms | Docker, PostgreSQL |
+| Servicio de Logística | Proporcionar datos de inventario y tiempos de entrega en <500ms | Docker |
+| Servicio de Usuarios | Entregar perfil del cliente y segmentación en <400ms | Docker, PostgreSQL |
+| Servicio de Recomendaciones | Integrar datos y generar prompt en <1.2s | Docker, PostgreSQL |
 
 ## 5. Ficha de Resumen Tecnológico
 
 | **Tecnología asociada al experimento** | **Justificación** |
 |--------|------------|
 | **Lenguajes de programación** | Python (Flask) - Alineado con restricciones técnicas del proyecto |
-| **Plataforma de despliegue** | GCP (Multi-región: us-central1, southamerica-east1) - Para distribución geográfica |
-| **Bases de datos** | Cloud SQL PostgreSQL (datos transaccionales), Memorystore Redis (cache) |
-| **Herramientas de analisis** | Cloud Monitoring, Cloud Trace para monitoreo de latencia y rendimiento |
-| **Librerias** | Redis-py (cache), SQLAlchemy (ORM), Google Cloud Client Libraries |
+| **Plataforma de despliegue** | Docker - para la gestión y despliegue del ambiente en local |
+| **Bases de datos** | PostgreSQL desplegado en ambiente local |
+| **Herramientas de analisis** | Logs generados por los diferentes servicios con su respectiva marca de tiempo |
+| **Librerias** | SQLAlchemy (ORM), Pika (para comunicación con RabbitMQ) |
 | **Frameworks de desarrollo** | Flask (microframework ligero para APIs), Pytest (pruebas de rendimiento) |
 
-## 6. Configuración GCP Específica
-- **Regiones:** us-central1 (Iowa) y southamerica-east1 (São Paulo)
-- **Cloud SQL:** Instancia de PostgreSQL con réplica de lectura en segunda región
-- **Memorystore:** Instancia Redis para caché distribuido
-- **Cloud Run:** Despliegue de microservicios con auto-escalamiento
-- **Load Balancing:** Global Load Balancer para distribución de tráfico
-- **Monitoring:** Cloud Monitoring con métricas personalizadas de latencia
-
-## 7. Métricas de Evaluación
+## 6. Métricas de Evaluación
 - Latencia p95 en generación de prompts < 3 segundos
-- Tiempo de respuesta Cloud SQL < 200ms
-- Hit rate de Memorystore > 90%
-- Latencia cross-region < 150ms
+- Tiempo de respuesta PostgreSQL < 200m
+- Latencia de plataforma de mensajería (RabbitMQ) < 150ms
 
 ## Distribución actividades del equipo
 | Integrante | Tareas a realizar | Esfuerzo estimado |
 |--------|------------|-----------------|
-| Sergio | Desplegar infraestructura necesaria inicial, y definición de flujos CI/CD | 10 horas |
+| Sergio | Creción de am | 10 horas |
 | Nicolas | Desarrollar servicio de usuarios mock | 5 horas |
 | Nicolas | Ejecutar las pruebas desde Postman | 3 horas |
 | Jairo | Desarrollar servicio de inventario mock | 5 horas |
 | Jairo | Desarrollar servicio de logistica mock | 5 horas |
 | Manuel | Desarrollar servicio de ventas mock | 5 horas |
 | Manuel | Recopílar e interpretar de los resultados | 4 horas |
+
+| Sergio | Definir diagrama y comandos y consultas, definir endpoints/colas de los microservicios. | 10h |
+| Nicolas | Implementar microservicios de Ventas y Logística con CQRS. | 12h |
+| Jairo | Implementar servicios de usuarios y configurar RabbitMQ | 8h |
+| Manuel | Preparar pruebas de carga con JMeter, recopilar métricas y documentar resultados. | 10h |
 
 # Experimento #2
 
