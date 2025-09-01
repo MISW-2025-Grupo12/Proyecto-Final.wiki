@@ -1,14 +1,26 @@
 ## Patrón: Microservicios
-* **Justificación:** 
+* **Justificación:** Dada la naturaleza de MeddiSupply es importante mantener las diferentes funcionalidades y contextos en diferentes servicios, de esta forma la aplicación puede escalar de forma independiente de acuerdo a la demanda en cada funcionalidad.
 * **Atributos beneficiados:**
+
+**Escalabilidad:** Cada servicio puede escalar de forma independiente, el sistema está altamente desacoplado y los microservicios son agnósticos respecto a la existencia de otros servicios, por lo tanto, la demanda de cada uno es independiente.
+
+**Disponibilidad / Resiliencia:** El sistema puede seguir respondiendo a pesar de que un microservicio tenga problemas, el resto de los servicios pueden mantenerse funcionando dada su arquitectura desacoplada.
+
+**Flexibilidad Tecnológica:** Cada microservicio podría utilizar lenguajes, frameworks y herramientas distintas.
+
+**Mantenibilidad:** Es fácil identificar que componente está fallando gracias a la separación de funcionalidades.
 
 
 * **Trade offs:**
 
+**Seguridad:** La seguridad puede verse afectada en el tráfico de información entre microservicios.
+
+**Trazabilidad:** Puede ser un poco más complejo llevar la trazabilidad de una solicitud dada la naturaleza de múltiples microservicios y logs separados.
+
 
 
 * **ASRs Relacionados:**
-[ASRs]()
+[ASRs](https://github.com/MISW-2025-Grupo12/Proyecto-Final/wiki/Hoja-de-trabajo#escenarios-para-favorecer-la-escalabilidad)
 
 
 
