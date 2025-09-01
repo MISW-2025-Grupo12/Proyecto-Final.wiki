@@ -142,8 +142,8 @@ Listado de componentes (microservicios) involucrados en el experimento
 | **Bases de datos** | **PostgreSQL** (write-model, lecturas y tabla outbox) |
 | **Mensajería / Event Bus** | **RabbitMQ** (eventos de la Saga) |
 | **Patrón Saga** | Orquestación en Ventas para compensaciones |
-| **Herramientas de análisis** | **JMeter** o **Locust** (carga), logs a archivo/consola |
-| **Librerías** | SQLAlchemy, requests, **pika** (RabbitMQ), tenacity (retries) |
+| **Herramientas de análisis** | **JMeter** (carga), logs a archivo/consola |
+| **Librerías** | SQLAlchemy, requests, RabbitMQ |
 | **Frameworks de desarrollo** | Flask |
 
 ## Distribución actividades del equipo
