@@ -44,28 +44,38 @@
 [ASRs](https://github.com/MISW-2025-Grupo12/Proyecto-Final/wiki/Hoja-de-trabajo#escenarios-para-favorecer-la-latencia)
 
 ## Patrón: Sagas
-* **Justificación:** 
+* **Justificación:** Nos permiten coordinar todos los microservicios para lograr que una solicitud sea ejecutada correctamente, nos ayuda a mantener los sistemas desacoplados.
 * **Atributos beneficiados:**
 
+**Consistencia:** Las sagas nos permiten ejecutar acciones compensatorias en caso de que suceda algún error durante el flujo de una transacción, de esta manera todos los microservicios mantienen información consistente. 
+
+**Disponibilidad:** Si uno de los servicios falla en medio de un flujo de un proceso las sagas pueden realizar acciones para recuperar la solicitud del error.
 
 * **Trade offs:**
 
+**Mantenibilidad:** La saga puede aumentar la complejidad del código y su diseño debe ser cuidadoso. Debe conocerse muy bien la lógica de negocio a un alto nivel de abstracción desde diferentes servicios para darle mantenimiento a este componente.
 
 
 * **ASRs Relacionados:**
-[ASRs]()
+[ASRs](https://github.com/MISW-2025-Grupo12/Proyecto-Final/wiki/Hoja-de-trabajo#escenarios-para-favorecer-la-disponibilidad)
 
 
 
 ## Patrón: API-Gateway
-* **Justificación:** 
+* **Justificación:** Permite la autorización de usuarios a determinados microservicios, facilita el monitoreo de métricas de uso y errores centralizados, con este servicio no se necesita implementar autorización o validación de roles en cada microservicio.
+
 * **Atributos beneficiados:**
 
+**Seguridad:** Permite centralizar la autenticación y autorización de todos los microservicios.
+
+**Trazabilidad:** Como punto único de entrada facilita la trazabilidad de solicitudes recibidas y enviadas desde y hacia el exteriordel sistema.
 
 * **Trade offs:**
+
+**Disponibilidad:** Puede generarse un punto único de fallo y dejar inaccesible el sistema, deben levantarse diferentes instancias en diferentes zonas para mantener la disponibilidad.
 
 
 
 * **ASRs Relacionados:**
-[ASRs]()
+[ASRs](https://github.com/MISW-2025-Grupo12/Proyecto-Final/wiki/Hoja-de-trabajo#escenarios-para-favorecer-la-seguridad)
 
