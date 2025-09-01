@@ -1,3 +1,19 @@
+## Patrón: Microservicios
+* **Justificación:** 
+* **Atributos beneficiados:**
+
+
+* **Trade offs:**
+
+
+
+* **ASRs Relacionados:**
+[ASRs]()
+
+
+
+
+
 ## Patrón: CQRS
 * **Justificación:** La separación de operaciones de escritura y lectura como comandos y consultas es beneficioso para reducir la latencia ya que estas pueden escalar de forma independiente, se planea aplicar en los servicios de Ventas, Productos, Logistica y Usuarios.
 * **Atributos beneficiados:**
