@@ -13,7 +13,6 @@
 
 
 
-
 ## Patrón: CQRS
 * **Justificación:** La separación de operaciones de escritura y lectura como comandos y consultas es beneficioso para reducir la latencia ya que estas pueden escalar de forma independiente, se planea aplicar en los servicios de Ventas, Productos, Logistica y Usuarios.
 * **Atributos beneficiados:**
@@ -31,3 +30,30 @@
 
 * **ASRs Relacionados:**
 [ASRs](https://github.com/MISW-2025-Grupo12/Proyecto-Final/wiki/Hoja-de-trabajo#escenarios-para-favorecer-la-latencia)
+
+## Patrón: Sagas
+* **Justificación:** 
+* **Atributos beneficiados:**
+
+
+* **Trade offs:**
+
+
+
+* **ASRs Relacionados:**
+[ASRs]()
+
+
+
+## Patrón: API-Gateway
+* **Justificación:** 
+* **Atributos beneficiados:**
+
+
+* **Trade offs:**
+
+
+
+* **ASRs Relacionados:**
+[ASRs]()
+
