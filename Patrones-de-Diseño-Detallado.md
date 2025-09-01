@@ -15,7 +15,7 @@
 
 **Seguridad:** La seguridad puede verse afectada en el tráfico de información entre microservicios.
 
-**Trazabilidad:** Puede ser un poco más complejo llevar la trazabilidad de una solicitud dada la naturaleza de múltiples microservicios y logs separados.
+**Trazabilidad:** Puede ser complejo llevar la trazabilidad de una solicitud dada la naturaleza de múltiples microservicios y logs separados.
 
 
 
