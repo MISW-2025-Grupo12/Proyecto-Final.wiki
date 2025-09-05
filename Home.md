@@ -21,3 +21,5 @@
 * [Patrones de diseño detallado](https://github.com/MISW-2025-Grupo12/Proyecto-Final/wiki/Patrones-de-Diseño-Detallado)
 * [Estrategia de pruebas semana 4](https://uniandes-my.sharepoint.com/:w:/g/personal/jn_malagon_uniandes_edu_co/EWbS2s6r_gVDvtVBJ-jZOZwBKnCG3l6Lg27og11UlG7SCQ?e=7B3z7z) Requiere acceso uniandes
 * [Tablero del proyecto](https://4501-medi-supply.atlassian.net/jira/software/projects/SCRUM/boards/1)
+
+## Semana 5
