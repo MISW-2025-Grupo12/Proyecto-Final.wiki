@@ -75,7 +75,7 @@
 | Manuel | Desarrollar servicio de ventas mock | 5 horas |
 | Manuel | Recopílar e interpretar de los resultados | 4 horas |
 
-<img width="475" height="350" alt="Experimento1" src="https://github.com/user-attachments/assets/62e3e6f0-0987-4047-810a-9a5635f268fe" />
+<img width="513" height="360" alt="Experimento" src="https://github.com/user-attachments/assets/5ffcec84-2deb-425e-8cca-8ccdd9477e4b" />
 
 Nota: El experimento no incluye la integración con Vertex AI.
 
