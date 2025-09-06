@@ -14,7 +14,7 @@
 || - Servicio de productos mock 
 || - Servicio de usuarios mock 
 || - Herramienta para analizar los resultado a partir de logs |
-| **Elementos de arquitectura involucrados** | Microservicios en ambiente de Docker, Base de datos local en PostgreSQL, RabbitMQ|
+| **Elementos de arquitectura involucrados** | Microservicios en ambiente de Docker, Base de datos local en PostgreSQL, Pub/Sub|
 | **Esfuerzo estimado** | 37 horas hombre |
 
 ## 2. Identificación del Punto de Sensibilidad
@@ -56,13 +56,13 @@
 | **Plataforma de despliegue** | Docker - para la gestión y despliegue del ambiente en local |
 | **Bases de datos** | PostgreSQL desplegado en ambiente local |
 | **Herramientas de analisis** | Logs generados por los diferentes servicios con su respectiva marca de tiempo |
-| **Librerias** | SQLAlchemy (ORM), Pika (para comunicación con RabbitMQ) |
+| **Librerias** | SQLAlchemy (ORM), Pika (para comunicación con Pub/Sub) |
 | **Frameworks de desarrollo** | Flask (microframework ligero para APIs), Pytest (pruebas de rendimiento) |
 
 ## 6. Métricas de Evaluación
 - Latencia p95 en generación de prompts < 3 segundos
 - Tiempo de respuesta PostgreSQL < 200m
-- Latencia de plataforma de mensajería (RabbitMQ) < 150ms
+- Latencia de plataforma de mensajería (Pub/Sub) < 150ms
 
 ## Distribución actividades del equipo
 | Integrante | Tareas a realizar | Esfuerzo estimado |
