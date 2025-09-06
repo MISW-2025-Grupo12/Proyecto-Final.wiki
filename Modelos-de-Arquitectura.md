@@ -6,7 +6,8 @@
 | Elaboración | Grupo 12 |
 | Versión | 1.0 |
 
-<img alt="Diagrama de Despliegue - Página 1" src="https://github.com/user-attachments/assets/04f4f8a1-f435-4319-97a2-ccf6efe91582" />
+
+<img alt="Diagrama de Despliegue - Página 1" src="https://github.com/user-attachments/assets/2a2404fc-da3a-49f9-8d40-6647022d45de" />
 
 
 <img width="300" height="850" alt="Diagrama de Despliegue Medisupply - Página 1 (3)" src="https://github.com/user-attachments/assets/945f5349-166c-4f2a-8fd1-16dde66a2e04" />
