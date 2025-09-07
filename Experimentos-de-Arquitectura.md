@@ -125,8 +125,8 @@ Listado de componentes (microservicios) involucrados en el experimento
 |--------|------------|-----------------|
 | Ventas → Productos | `POST /inventario/reservar` con idempotency_key; retries con backoff | Flask (REST) + requests |
 | Ventas → Logística | `POST /rutas/planificar`; si falla, compensación | Flask (REST) + requests |
-| Productos → Ventas | Emitir `StockReservado` / `ReservaFallida` | **RabbitMQ** (producer) |
-| Logística → Ventas | Emitir `RutaPlanificada` / `RutaFallida` | **RabbitMQ** (producer) |
+| Productos → Ventas | Emitir `StockReservado` / `ReservaFallida` | **Pub/Sub** (producer) |
+| Logística → Ventas | Emitir `RutaPlanificada` / `RutaFallida` | **Pub/Sub** (producer) |
 | Ventas → Event Bus | Publicar `PedidoCreado/Confirmado/Cancelado` desde **outbox** | **Pub/Sub**|
 
 ## Ficha de resumen tecnológico
@@ -138,7 +138,7 @@ Listado de componentes (microservicios) involucrados en el experimento
 | **Mensajería / Event Bus** | **Pub/Sub** (eventos de la Saga) |
 | **Patrón Saga** | Orquestación en Ventas para compensaciones |
 | **Herramientas de análisis** | **JMeter** (carga), logs a archivo/consola |
-| **Librerías** | SQLAlchemy, requests, RabbitMQ |
+| **Librerías** | SQLAlchemy, requests, Pub/Sub |
 | **Frameworks de desarrollo** | Flask |
 
 ## Distribución actividades del equipo
