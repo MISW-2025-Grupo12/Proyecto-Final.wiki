@@ -148,3 +148,4 @@ Listado de componentes (microservicios) involucrados en el experimento
 | Nicolas | Implementar microservicio de Ventas con CQRS y outbox. | 12h |
 | Jairo | Configurar RabbitMQ y la integración con Productos y Logística. | 8h |
 | Manuel | Preparar pruebas de carga con JMeter, recopilar métricas y documentar resultados. | 10h |
+<img width="947" height="675" alt="Exprimento 2 (1)" src="https://github.com/user-attachments/assets/8a49849e-e137-459d-8ac3-a6076faa5f27" />
