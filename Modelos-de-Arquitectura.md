@@ -47,7 +47,7 @@ _Adaptador:_ En el caso de la integración del servicio de recomendaciones se us
 
 ## Tácticas para la Confidencialidad
 
-_Restrict access using roles:_ El token JWT contiene el ROl del usuario el cual es validado desde el API gateway y previene que usuarios no deseados tengan acceso a servicios confidenciales.
+_Restrict access using roles:_ El token JWT contiene el Rol del usuario el cual es validado desde el API gateway y previene que usuarios no deseados tengan acceso a servicios confidenciales.
 
 _Isolate data repositories:_ Cada servicio tiene su propia base de datos de esta manera se mantiene aislada información y es más fácil de mantener el acceso de acuerdo a autorizaciones. Se evita la filtración cruzada de información.
 
