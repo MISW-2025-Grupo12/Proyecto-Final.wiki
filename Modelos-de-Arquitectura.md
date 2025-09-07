@@ -31,6 +31,30 @@
 
 **Pub/Sub:** Servicio de mensajería asíncrona de GCP, se utilizará para el cargue masivo de productos y funcionalidades que deban ejecutarse de forma asíncrona.
 
+## Tácticas para la Seguridad
+_Authenticate Users:_ Por medio del servicio de GCP Identity and Access Management (IAM) autenticaremos a los usuarios usando JWT/OAuth2 integrándolo también con el API Gateway.
+
+_Authorize Users:_ Usando roles en el token JWT, desde el API Gateway se va a validar si el usuario tiene acceso a los servicios solicitados. Todas las políticas pueden ser gestionadas desde allí.
+
+_Encrypted Communication Channel:_ La puerta de entrada al sistema API Gateway solo recibirá comunicaciones en HTTPs (LTS), además los tokens JWT están firmados digitalmente.
+
+## Tácticas para la Integración
+
+_Intermediario confiable:_ Mediante el uso de API Gateway se estandariza la integración con el frontend web, mobile y con cualquier otra interfaz o aplicación que se desee integrar. 
+
+_Adaptador:_ En el caso de la integración del servicio de recomendaciones se usará un componente adaptador que permitirá mantener desacoplado al sistema de componente externos de AI, se planea usar Vertex AI pero gracias a este componente cualquier otra conexión solo debe configurarse desde allí.
+
+
+## Tácticas para la Confidencialidad
+
+
+
+## Tácticas para la Disponibilidad
+
+## Tácticas para la Escalabilidad
+
+## Tácticas para la Latencia
+
 # Componentes y conectores
 
 ## Sistema completo
