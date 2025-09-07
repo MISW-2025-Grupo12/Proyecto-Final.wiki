@@ -88,8 +88,8 @@ Nota: El experimento no incluye la integración con Vertex AI.
 | Propósito del experimento| Validar que la combinación de CQRS y Sagas permite mantener la disponibilidad del flujo de creación de pedidos incluso cuando se presentan fallas parciales en microservicios críticos (ej. Productos o Logística). |
 | Atributo de calidad | Disponibilidad |
 | Resultados esperados |1) 0% de pedidos “colgados” (todo termina Confirmado o Cancelado con compensación). |
-| Recursos requeridos | 4 microservicios Flask (Ventas, Productos, Logística, Usuarios) en **Docker**; **PostgreSQL** en Docker; **RabbitMQ** en Docker (bus de eventos); **JMeter** para pruebas de carga; logging a archivo/consola. |
-| Elementos de arquitectura involucrados | Ventas (CQRS + orquestador de Saga + outbox), Productos (reserva/liberación de stock), Logística (planificar/anular ruta), Usuarios (datos cliente), **RabbitMQ** (eventos), **PostgreSQL** (write-model, lecturas y outbox). |
+| Recursos requeridos | 4 microservicios Flask (Ventas, Productos, Logística, Usuarios) en **Docker**; **PostgreSQL** en Docker; **Pub/Sub** (bus de eventos); **JMeter** para pruebas de carga; logging a archivo/consola. |
+| Elementos de arquitectura involucrados | Ventas (CQRS + orquestador de Saga + outbox), Productos (reserva/liberación de stock), Logística (planificar/anular ruta), Usuarios (datos cliente), **Pub/Sub** (eventos), **PostgreSQL** (write-model, lecturas y outbox). |
 | Esfuerzo estimado | 1 semana, 8 horas/ hombre, total de 32 horas hombre.​ |
 
 ## Identificación del punto de sensibilidad
@@ -127,7 +127,7 @@ Listado de componentes (microservicios) involucrados en el experimento
 | Ventas → Logística | `POST /rutas/planificar`; si falla, compensación | Flask (REST) + requests |
 | Productos → Ventas | Emitir `StockReservado` / `ReservaFallida` | **RabbitMQ** (producer) |
 | Logística → Ventas | Emitir `RutaPlanificada` / `RutaFallida` | **RabbitMQ** (producer) |
-| Ventas → Event Bus | Publicar `PedidoCreado/Confirmado/Cancelado` desde **outbox** | **RabbitMQ** (worker Python) |
+| Ventas → Event Bus | Publicar `PedidoCreado/Confirmado/Cancelado` desde **outbox** | **Pub/Sub**|
 
 ## Ficha de resumen tecnológico
 | Tecnología asociada al experimento | Justificación |
@@ -135,7 +135,7 @@ Listado de componentes (microservicios) involucrados en el experimento
 | **Lenguajes de programación** | Python (Flask) |
 | **Plataforma de ejecución** | **Docker Compose** (servicios y dependencias locales) |
 | **Bases de datos** | **PostgreSQL** (write-model, lecturas y tabla outbox) |
-| **Mensajería / Event Bus** | **RabbitMQ** (eventos de la Saga) |
+| **Mensajería / Event Bus** | **Pub/Sub** (eventos de la Saga) |
 | **Patrón Saga** | Orquestación en Ventas para compensaciones |
 | **Herramientas de análisis** | **JMeter** (carga), logs a archivo/consola |
 | **Librerías** | SQLAlchemy, requests, RabbitMQ |
@@ -146,6 +146,6 @@ Listado de componentes (microservicios) involucrados en el experimento
 |--------|------------|-----------------|
 | Sergio | Definir diagrama y flujo de la Saga; modelar los pasos y compensaciones. | 10h |
 | Nicolas | Implementar microservicio de Ventas con CQRS y outbox. | 12h |
-| Jairo | Configurar RabbitMQ y la integración con Productos y Logística. | 8h |
+| Jairo | Configurar Pub/Sub y la integración con Productos y Logística. | 8h |
 | Manuel | Preparar pruebas de carga con JMeter, recopilar métricas y documentar resultados. | 10h |
 <img width="947" height="675" alt="Exprimento 2 (1)" src="https://github.com/user-attachments/assets/8a49849e-e137-459d-8ac3-a6076faa5f27" />
