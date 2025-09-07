@@ -47,11 +47,22 @@ _Adaptador:_ En el caso de la integración del servicio de recomendaciones se us
 
 ## Tácticas para la Confidencialidad
 
+_Restrict access using roles:_ El token JWT contiene el ROl del usuario el cual es validado desde el API gateway y previene que usuarios no deseados tengan acceso a servicios confidenciales.
+
+_Isolate data repositories:_ Cada servicio tiene su propia base de datos de esta manera se mantiene aislada información y es más fácil de mantener el acceso de acuerdo a autorizaciones. Se evita la filtración cruzada de información.
 
 
 ## Tácticas para la Disponibilidad
 
+_Introduce Redundancy:_ Al aplicar deployments y replicasets en cada servicio se evita puntos únicos de fallo, si un POD falla otro asume la carga manteniendo el servicio disponible.
+
+_Introduce an intermediary:_ Como tenemos una cola de mensajes (Pub/Sub) esta va a almacenar los eventos mientras algún servicio no está disponible, cuando el servicio se encuentre saludable la cola va a enviar el evento manteniendo la disponibilidad del sistema y los fallos invisibles al usuario. 
+
+_Fault Detection, Recovery and Prevention:_ El ingress es capaz de identificar fallas mediante un hearthbeat de cada servicio, Si uno de los servicios se encuentra abajo el sistema va a lanzar una nueva instancia, el uso de Sagas en procesos como la generación de recomendaciones también va a permitir reintentar o realizar acciones compensatorias en el sistema, la prevención se da al mantener al menos dos instancias (pods) del servicio activos.
+
 ## Tácticas para la Escalabilidad
+
+
 
 ## Tácticas para la Latencia
 
