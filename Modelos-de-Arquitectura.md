@@ -62,9 +62,14 @@ _Fault Detection, Recovery and Prevention:_ El ingress es capaz de identificar f
 
 ## Tácticas para la Escalabilidad
 
+_Introduce concurrency:_ Cada servicio al menos va a tener 2 pods ejecutándose en paralelo, además van a poder escalar horizontalmente cuando haya alta demanda.
 
+_Partitioning:_ Mantener microservicios desplegados para las diferentes funcionalidades del sistema permite escalar el sistema horizontalmente de acuerdo a necesidades específicas de manera dinámica. 
 
 ## Tácticas para la Latencia
+_Introduce concurrency , Maintain multiple copies:_ cada servicio va a mantener al menos dos instancias ejecutándose de esta manera el tiempo de procesamiento de una solicitud (latencia) va a reducirse. 
+
+_Dynamic scaling:_ Los recursos de los servicios se gestionan de acuerdo a la demanda identificada en el balanceador de carga, cada servicio puede escalar por separado horizontalmente y de forma dinámica de acuerdo a nuestras preferencias. 
 
 # Componentes y conectores
 
