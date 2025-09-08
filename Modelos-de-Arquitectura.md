@@ -5,7 +5,7 @@
 
 |     Convenciones      | Diagrama|
 |--------|------------|
-| <img width="1000" height="850" alt="Diagrama de Despliegue Medisupply - Página 1 (3)" src="https://github.com/user-attachments/assets/945f5349-166c-4f2a-8fd1-16dde66a2e04" /> | <img alt="Diagrama de Despliegue - Página 1" src="https://github.com/user-attachments/assets/2a2404fc-da3a-49f9-8d40-6647022d45de" /> |
+| <img width="900" height="600" alt="Diagrama de Despliegue Medisupply - Página 1 (3)" src="https://github.com/user-attachments/assets/945f5349-166c-4f2a-8fd1-16dde66a2e04" /> | <img alt="Diagrama de Despliegue - Página 1" src="https://github.com/user-attachments/assets/2a2404fc-da3a-49f9-8d40-6647022d45de" /> |
 
 
 ## Razonamiento sobre las decisiones de arquitectura tomadas en este modelo
