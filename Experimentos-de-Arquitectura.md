@@ -15,7 +15,7 @@
 || - Servicio de usuarios mock 
 || - Herramienta para analizar los resultado a partir de logs |
 | **Elementos de arquitectura involucrados** | Microservicios en ambiente de Docker, Base de datos local en PostgreSQL, Pub/Sub|
-| **Esfuerzo estimado** | 37 horas hombre |
+| **Esfuerzo estimado** | 40 horas hombre |
 
 ## 2. Identificación del Punto de Sensibilidad
 
@@ -73,7 +73,8 @@
 | Jairo | Desarrollar servicio de inventario mock | 5 horas |
 | Jairo | Desarrollar servicio de logistica mock | 5 horas |
 | Manuel | Desarrollar servicio de ventas mock | 5 horas |
-| Manuel | Recopílar e interpretar de los resultados | 4 horas |
+| Manuel | Desarrollar servicio de recomendaciones mock | 5 horas |
+| Manuel | Recopílar e interpretar de los resultados | 2 horas |
 
 <img width="513" height="360" alt="Experimento" src="https://github.com/user-attachments/assets/5ffcec84-2deb-425e-8cca-8ccdd9477e4b" />
 
