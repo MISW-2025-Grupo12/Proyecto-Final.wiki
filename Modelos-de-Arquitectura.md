@@ -73,7 +73,7 @@ _Dynamic scaling:_ Los recursos de los servicios se gestionan de acuerdo a la de
 
 | Vista | Modelo | Estilo| Elaboración | Versión |
 |-------|--------|-------|------------|-----------|
-| Componentes | Componentes | Microservicios | Grupo 12| 1.0|
+| Componentes | Componentes | Microservicios | Grupo 12| 2.0|
 
 <img width="1449" height="776" alt="C C MediSupply drawio" src="https://github.com/user-attachments/assets/5700b958-f2a0-4e23-80de-d2fe3df6ad69" />
 
@@ -113,6 +113,13 @@ _Dynamic scaling:_ Los recursos de los servicios se gestionan de acuerdo a la de
 | Componentes | Componentes | Microservicios | Grupo 12| 1.0|
 
 <img alt="Diagrama_componentes_logistica" src="https://github.com/user-attachments/assets/b91c4ad7-f304-494c-92d2-665092873348" />
+
+## Recomandaciones
+| Vista | Modelo | Estilo| Elaboración | Versión |
+|-------|--------|-------|------------|-----------|
+| Componentes | Componentes | Microservicios | Grupo 12| 1.0|
+
+<img width="721" height="901" alt="Componentes srv recomendaciones drawio" src="https://github.com/user-attachments/assets/6c38dc3b-54bc-4271-b818-f1dc85d681e4" />
 
 # Información
 
@@ -157,3 +164,11 @@ _Dynamic scaling:_ Los recursos de los servicios se gestionan de acuerdo a la de
 | Información| Informacíon| Microservicios | Grupo 12| 1.0|
 
 <img  alt="Diagrama_informacion_logistica" src="https://github.com/user-attachments/assets/09b59377-8a2f-4314-b214-3fafa92c4b01" />
+
+
+## Recomendaciones
+| Vista | Modelo | Estilo| Elaboración | Versión |
+|-------|--------|-------|------------|-----------|
+| Información| Informacíon| Microservicios | Grupo 12| 1.0|
+
+<img width="636" height="361" alt="Informacion srv recomendaciones drawio" src="https://github.com/user-attachments/assets/eaf239cf-8e6e-4f6b-844f-3e670355adc7" />
