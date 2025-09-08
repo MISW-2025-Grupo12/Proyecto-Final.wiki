@@ -1,16 +1,12 @@
 # Despliegue
-| Vista | Despliegue |
+| Vista | Modelo | Estilo| Elaboración | Versión |
+|-------|--------|-------|------------|-----------|
+| Despliegue| Despliegue| Microservicios | Grupo 12| 1.0|
+
+|     Convenciones      | Diagrama|
 |--------|------------|
-| Modelo |Despliegue |
-| Estilo| Microservicios |
-| Elaboración | Grupo 12 |
-| Versión | 1.0 |
+| <img width="1000" height="850" alt="Diagrama de Despliegue Medisupply - Página 1 (3)" src="https://github.com/user-attachments/assets/945f5349-166c-4f2a-8fd1-16dde66a2e04" /> | <img alt="Diagrama de Despliegue - Página 1" src="https://github.com/user-attachments/assets/2a2404fc-da3a-49f9-8d40-6647022d45de" /> |
 
-
-<img alt="Diagrama de Despliegue - Página 1" src="https://github.com/user-attachments/assets/2a2404fc-da3a-49f9-8d40-6647022d45de" />
-
-
-<img width="300" height="850" alt="Diagrama de Despliegue Medisupply - Página 1 (3)" src="https://github.com/user-attachments/assets/945f5349-166c-4f2a-8fd1-16dde66a2e04" />
 
 ## Razonamiento sobre las decisiones de arquitectura tomadas en este modelo
 **Google Identity Platform:** Este servicio nos va a ayudar a autenticar los usuarios por medio de una cuenta de Google con oAuth 2.0. Su integración es sencilla, soporta millones de usuarios y mejora la experiencia de usuario.
@@ -74,12 +70,10 @@ _Dynamic scaling:_ Los recursos de los servicios se gestionan de acuerdo a la de
 # Componentes y conectores
 
 ## Sistema completo
-| Vista | Componentes |
-|--------|------------|
-| Modelo | Componentes |
-| Estilo| Microservicios |
-| Elaboración | Grupo 12 |
-| Versión | 1.0 |
+
+| Vista | Modelo | Estilo| Elaboración | Versión |
+|-------|--------|-------|------------|-----------|
+| Componentes | Componentes | Microservicios | Grupo 12| 1.0|
 
 <img alt="Diagrama de Componentes MediSupply" src="https://github.com/user-attachments/assets/4431f724-87b2-4982-adec-3c14330886ad" />
 
@@ -92,55 +86,40 @@ _Dynamic scaling:_ Los recursos de los servicios se gestionan de acuerdo a la de
 * Se incluyen algunos servicios externos que no necesariamente serán implementados en ninguno de los 4 servicios previamente mencionados, pero que sin embargo son necesarios para cumplir con los requerimientos de negocio.
 
 ## Usuarios
-| Vista | Componentes |
-|--------|------------|
-| Modelo | Componentes |
-| Estilo| Microservicios |
-| Elaboración | Grupo 12 |
-| Versión | 1.0 |
+| Vista | Modelo | Estilo| Elaboración | Versión |
+|-------|--------|-------|------------|-----------|
+| Componentes | Componentes | Microservicios | Grupo 12| 1.0|
 
 <img alt="componentes y conectores srv usuarios drawio" src="https://github.com/user-attachments/assets/90f3d25f-c716-4595-bfe2-27d4da1b4c66" />
 
 ## Ventas
-| Vista | Componentes |
-|--------|------------|
-| Modelo | Componentes |
-| Estilo| Microservicios |
-| Elaboración | Grupo 12 |
-| Versión | 1.0 |
+| Vista | Modelo | Estilo| Elaboración | Versión |
+|-------|--------|-------|------------|-----------|
+| Componentes | Componentes | Microservicios | Grupo 12| 1.0|
 
 <img  alt="Diagrama de componentes - Ventas drawio" src="https://github.com/user-attachments/assets/06f2e5e7-2ac1-4836-80cc-38db7e4ed037" />
 
 ## Productos
-| Vista | Componentes |
-|--------|------------|
-| Modelo | Componentes |
-| Estilo| Microservicios |
-| Elaboración | Grupo 12 |
-| Versión | 1.0 |
+| Vista | Modelo | Estilo| Elaboración | Versión |
+|-------|--------|-------|------------|-----------|
+| Componentes | Componentes | Microservicios | Grupo 12| 1.0|
 
 <img alt="Componentes Producto drawio" src="https://github.com/user-attachments/assets/31e49281-f9d6-4bd9-a97c-d72a30523645" />
 
 
 ## Logística
-| Vista | Componentes |
-|--------|------------|
-| Modelo | Componentes |
-| Estilo| Microservicios |
-| Elaboración | Grupo 12 |
-| Versión | 1.0 |
+| Vista | Modelo | Estilo| Elaboración | Versión |
+|-------|--------|-------|------------|-----------|
+| Componentes | Componentes | Microservicios | Grupo 12| 1.0|
 
 <img alt="Diagrama_componentes_logistica" src="https://github.com/user-attachments/assets/b91c4ad7-f304-494c-92d2-665092873348" />
 
 # Información
 
 ## Sistema completo
-| Vista | Información |
-|--------|------------|
-| Modelo | Información|
-| Estilo| Microservicios |
-| Elaboración | Grupo 12 |
-| Versión | 1.0 |
+| Vista | Modelo | Estilo| Elaboración | Versión |
+|-------|--------|-------|------------|-----------|
+| Información| Informacíon| Microservicios | Grupo 12| 1.0|
 
 <img  alt="Informacion MediSupply drawio" src="https://github.com/user-attachments/assets/09de3fff-1b27-4a08-a0e8-1cbe05532eb5" />
 
@@ -151,42 +130,30 @@ _Dynamic scaling:_ Los recursos de los servicios se gestionan de acuerdo a la de
 * Una vez las peticiones lleguen a los servicios, estos se comunicarán por medio del broker de mensajería, mediante el uso de comando y eventos, cada uno de los servicios se encargará de publicar los comandos que requiera y estará suscrito a los eventos necesarios para completar los flujos de trabajo de manera correcta, está comunicación se realizará de manera asíncrona
 
 ## Usuarios
-| Vista | Información |
-|--------|------------|
-| Modelo | Información|
-| Estilo| Microservicios |
-| Elaboración | Grupo 12 |
-| Versión | 1.0 |
+| Vista | Modelo | Estilo| Elaboración | Versión |
+|-------|--------|-------|------------|-----------|
+| Información| Informacíon| Microservicios | Grupo 12| 1.0|
 
 <img alt="Informacion srv usuarios drawio (1)" src="https://github.com/user-attachments/assets/91cdb439-16c2-49ef-a01a-563e83f7fbc5" />
 
 ## Ventas
-| Vista | Información |
-|--------|------------|
-| Modelo | Información|
-| Estilo| Microservicios |
-| Elaboración | Grupo 12 |
-| Versión | 1.0 |
+| Vista | Modelo | Estilo| Elaboración | Versión |
+|-------|--------|-------|------------|-----------|
+| Información| Informacíon| Microservicios | Grupo 12| 1.0|
 
 <img alt="Diagrama de información - Ventas drawio" src="https://github.com/user-attachments/assets/f66fa6d3-e5aa-46f3-bb46-46e1c89c9c1c" />
 
 ## Productos
-| Vista | Información |
-|--------|------------|
-| Modelo | Información|
-| Estilo| Microservicios |
-| Elaboración | Grupo 12 |
-| Versión | 1.0 |
+| Vista | Modelo | Estilo| Elaboración | Versión |
+|-------|--------|-------|------------|-----------|
+| Información| Informacíon| Microservicios | Grupo 12| 1.0|
 
 <img alt="Diagrama de informacion Productos drawio" src="https://github.com/user-attachments/assets/ef637ba7-2dff-4c4d-94d9-5ae680c74910" />
 
 
 ## Logística
-| Vista | Información |
-|--------|------------|
-| Modelo | Información|
-| Estilo| Microservicios |
-| Elaboración | Grupo 12 |
-| Versión | 1.0 |
+| Vista | Modelo | Estilo| Elaboración | Versión |
+|-------|--------|-------|------------|-----------|
+| Información| Informacíon| Microservicios | Grupo 12| 1.0|
 
 <img  alt="Diagrama_informacion_logistica" src="https://github.com/user-attachments/assets/09b59377-8a2f-4314-b214-3fafa92c4b01" />
