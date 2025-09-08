@@ -97,7 +97,7 @@ _Dynamic scaling:_ Los recursos de los servicios se gestionan de acuerdo a la de
 |-------|--------|-------|------------|-----------|
 | Componentes | Componentes | Microservicios | Grupo 12| 1.0|
 
-<img  alt="Diagrama de componentes - Ventas drawio" src="https://github.com/user-attachments/assets/06f2e5e7-2ac1-4836-80cc-38db7e4ed037" />
+<img width="1101" height="751" alt="Diagrama - Ventas-Componentes drawio" src="https://github.com/user-attachments/assets/b5f27618-1c66-4475-9b5a-ffcc007051e9" />
 
 ## Productos
 | Vista | Modelo | Estilo| Elaboración | Versión |
@@ -139,21 +139,21 @@ _Dynamic scaling:_ Los recursos de los servicios se gestionan de acuerdo a la de
 ## Usuarios
 | Vista | Modelo | Estilo| Elaboración | Versión |
 |-------|--------|-------|------------|-----------|
-| Información| Informacíon| Microservicios | Grupo 12| 1.0|
+| Información| Información| Microservicios | Grupo 12| 1.0|
 
 <img alt="Informacion srv usuarios drawio (1)" src="https://github.com/user-attachments/assets/91cdb439-16c2-49ef-a01a-563e83f7fbc5" />
 
 ## Ventas
 | Vista | Modelo | Estilo| Elaboración | Versión |
 |-------|--------|-------|------------|-----------|
-| Información| Informacíon| Microservicios | Grupo 12| 1.0|
+| Información| Información| Microservicios | Grupo 12| 1.0|
 
-<img alt="Diagrama de información - Ventas drawio" src="https://github.com/user-attachments/assets/f66fa6d3-e5aa-46f3-bb46-46e1c89c9c1c" />
+<img width="672" height="571" alt="Diagrama - Ventas-Información drawio" src="https://github.com/user-attachments/assets/90439540-7123-49ea-aef3-f6d791abe9ab" />
 
 ## Productos
 | Vista | Modelo | Estilo| Elaboración | Versión |
 |-------|--------|-------|------------|-----------|
-| Información| Informacíon| Microservicios | Grupo 12| 1.0|
+| Información| Información| Microservicios | Grupo 12| 1.0|
 
 <img alt="Diagrama de informacion Productos drawio" src="https://github.com/user-attachments/assets/ef637ba7-2dff-4c4d-94d9-5ae680c74910" />
 
@@ -161,7 +161,7 @@ _Dynamic scaling:_ Los recursos de los servicios se gestionan de acuerdo a la de
 ## Logística
 | Vista | Modelo | Estilo| Elaboración | Versión |
 |-------|--------|-------|------------|-----------|
-| Información| Informacíon| Microservicios | Grupo 12| 1.0|
+| Información| Información| Microservicios | Grupo 12| 1.0|
 
 <img  alt="Diagrama_informacion_logistica" src="https://github.com/user-attachments/assets/09b59377-8a2f-4314-b214-3fafa92c4b01" />
 
@@ -169,6 +169,6 @@ _Dynamic scaling:_ Los recursos de los servicios se gestionan de acuerdo a la de
 ## Recomendaciones
 | Vista | Modelo | Estilo| Elaboración | Versión |
 |-------|--------|-------|------------|-----------|
-| Información| Informacíon| Microservicios | Grupo 12| 1.0|
+| Información| Información| Microservicios | Grupo 12| 1.0|
 
 <img width="636" height="361" alt="Informacion srv recomendaciones drawio" src="https://github.com/user-attachments/assets/eaf239cf-8e6e-4f6b-844f-3e670355adc7" />
