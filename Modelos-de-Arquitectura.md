@@ -75,7 +75,7 @@ _Dynamic scaling:_ Los recursos de los servicios se gestionan de acuerdo a la de
 |-------|--------|-------|------------|-----------|
 | Componentes | Componentes | Microservicios | Grupo 12| 1.0|
 
-<img alt="Diagrama de Componentes MediSupply" src="https://github.com/user-attachments/assets/4431f724-87b2-4982-adec-3c14330886ad" />
+<img width="1449" height="776" alt="C C MediSupply drawio" src="https://github.com/user-attachments/assets/5700b958-f2a0-4e23-80de-d2fe3df6ad69" />
 
 ## Razonamiento sobre las decisiones de arquitectura tomadas en este modelo
 
@@ -83,7 +83,7 @@ _Dynamic scaling:_ Los recursos de los servicios se gestionan de acuerdo a la de
 
 * La comunicación entre las aplicaciones cliente web y móvil se realiza de forma centralizada a traves de un API Gateway que distribuirá las peticiones de a cuerdo al servicio que corresponda. Además, el API Gateway se encargará de validar la validez y vigencia del token de autenticación y autorización generado por el servicio de usuarios.
 
-* Se incluyen algunos servicios externos que no necesariamente serán implementados en ninguno de los 4 servicios previamente mencionados, pero que sin embargo son necesarios para cumplir con los requerimientos de negocio.
+* Se incluyen algunos servicios externos que no necesariamente serán implementados en ninguno de los 4 servicios previamente mencionados como lo son el servicio de recomendaciones y el servicio de mensajeria, pero que sin embargo son necesarios para cumplir con los requerimientos de negocio.
 
 ## Usuarios
 | Vista | Modelo | Estilo| Elaboración | Versión |
