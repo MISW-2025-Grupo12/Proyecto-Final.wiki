@@ -70,3 +70,16 @@
 - **Solicitudes concurrentes**: 100+ por minuto
 - **Throughput sostenido**: Validar bajo carga
 - **Tiempo de respuesta p95**: < 3 segundos
+
+
+# Análisis de Resultados y Justificación de Decisiones de Diseño
+
+### Decisiones de diseño validadas:
+* CQRS: Bases separadas optimizan consultas rápidas, no se compite por recursos entre consultas y comandos.
+* Comunicación por eventos: Comunicación por eventos entre microservicios
+* Desnormalización y Redundancia: Los datos almacenados como agregaciones JSON en las bases de datos de consulta reducen la latencia y favorecen la disponibilidad. 
+
+### Decisiones a revisar:
+* Rollback parcial: Solo en sincronización, no en operaciones principales o transacciones completas.
+* Retries: Pueden implementarse retries para los eventos que son fallidos.
+* Trazabilidad: Deben incorporarse componentes que faciliten el monitoreo de los microservicios ya que puede ser complejo rastrear una transacción.
