@@ -50,12 +50,12 @@
 
 | **Tecnología asociada al experimento** | **Justificación** |
 |--------|------------|
-| **Lenguajes de programación** | Python (Flask) - Implementado y funcionando |
-| **Plataforma de despliegue** | Docker Compose - Ambiente integrado funcionando |
+| **Lenguajes de programación** | Python (Flask) |
+| **Plataforma de despliegue** | Docker Compose |
 | **Bases de datos** | PostgreSQL con CQRS (comandos/consultas separadas) |
 | **Comunicación** | HTTP (síncrona) + Pub/Sub (asíncrona) |
 | **Herramientas de análisis** | Logs con timestamps de cada operación |
-| **Librerías** | SQLAlchemy (ORM), Flask, uuid, dataclasses |
+| **Librerías** | SQLAlchemy (ORM), Flask, Google Pub/Sub |
 | **Frameworks de desarrollo** | Flask, Event-driven architecture |
 
 ## 6. Métricas de Evaluación
