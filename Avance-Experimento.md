@@ -1,6 +1,7 @@
 # Replanteamiento de Experimento
 
-<img alt="Experimento - Página 1 (2)" src="https://github.com/user-attachments/assets/ceb0dd9c-9a7a-47fa-9c59-c7d412df5b41" />
+<img alt="Experimento - Página 1 (4)" src="https://github.com/user-attachments/assets/ed196e7c-4fca-4002-af7c-5739f477148b" />
+
 
 
 ## 1. Propósito del Experimento
