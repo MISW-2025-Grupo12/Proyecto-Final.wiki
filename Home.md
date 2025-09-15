@@ -30,3 +30,4 @@
 
 ## Semana 6
 * [Avance de la ejecución de los experimentos de arquitectura sobre validación de ASR](https://github.com/MISW-2025-Grupo12/Proyecto-Final/wiki/Avance-Experimento)
+* [Avances del prototipo versión web y móvil](Avances-del-prototipo-versión-web-y-móvil)
