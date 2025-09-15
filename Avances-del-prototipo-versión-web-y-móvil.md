@@ -1,5 +1,7 @@
 Para ver el prototipo con los flujos implementados, se puede visitar [este](https://www.figma.com/proto/RsX2kagez0yRlVTRrA3iuE/Mockups-MediSupply?node-id=83-18885&p=f&t=pWBPzvwrIjYNDa32-1&scaling=contain&content-scaling=fixed&page-id=3%3A2&starting-point-node-id=105%3A1495&show-proto-sidebar=1) enlace.
 
+Para ver los archivos usados en el prototipo, así como el sistema de diseño, se puede visitar [este](https://www.figma.com/design/RsX2kagez0yRlVTRrA3iuE/Mockups-MediSupply?node-id=3-2&t=Y1lgTVGn1JG6gkaZ-1) enlace.
+
 ## Condiciones de usabilidad
 
 Para la implementación de condiciones de usabilidad en las aplicaciones de MediSupply, se plantea el siguiente abordaje:
