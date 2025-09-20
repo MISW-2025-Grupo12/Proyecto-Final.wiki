@@ -36,6 +36,6 @@
 
 ## Semana 7
 * [Versión final prototipo](prototipo-versión-web-y-movil)
-* [Resultados finales experimentación](resultados-experimentacion)
+* [Resultados finales experimentación](Resultados-experimentación)
 * [Documento arquitectura ajustado](documento-arquitectura)
 * [Tablero del proyecto](https://4501-medi-supply.atlassian.net/jira/software/projects/SCRUM/boards/1)
