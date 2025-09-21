@@ -193,7 +193,7 @@ El sistema cumple con el escenario de **consulta síncrona de productos con resp
 # Escenario C – Latencia CQRS (sincronización)
 ## Evidencias de experimentación
 
-> Nota: la siguiente configuración fue la misma tanto para el [Escenario C](#escenario-c--latencia-cqrs-sincronización) , como el [Ir al Escenario D](#escenario-d--procesamiento-de-eventos-pubsub).
+> Nota: la siguiente configuración fue la misma tanto para el [Escenario C](#escenario-c--latencia-cqrs-sincronización) , como el [Escenario D](#escenario-d--procesamiento-de-eventos-pubsub).
 
 **Configuración escenario en Jmeter**
 
@@ -211,7 +211,6 @@ Se puso un timer para simular un delay de 2 segundos entre solicitudes:
 Endpoint: `POST /api/ventas`.
 
 <img width="790" height="419" alt="image" src="https://github.com/user-attachments/assets/2662db16-f86e-4fe6-b992-c609f0491d37" />
-
 
 Se verificó que las instacias de los microservicios estuvieran funcionando correctamente:
 
@@ -337,7 +336,7 @@ Al tener un **patrón CQRS**, el flujo de “crear pedido” involucra:
 
 Bajo carga normal, se evidenció que los tiempos de sincronización de la base de datos son los adecuados, ya que están por debajo de 300ms.
 
-**Conclusión:** El sistema mostró **comportamiento normal y tiempos de sincronización adecuados** en condiciones de carga normal, con latencias inferiores a 200ms, las cuales son aceptables ya que el umbral objetivo de 300ms. Esto indica que el la replicación de la base de datos es funciona adecuandamente para realizar la sincronización de los datos cuando el sistema opera en carga normal. 
+**Conclusión:** El sistema mostró **comportamiento normal y tiempos de sincronización adecuados** en condiciones de carga normal, con latencias inferiores a 200ms, las cuales son aceptables ya que el umbral objetivo de 300ms. Esto indica que la replicación de la base de datos funciona adecuandamente para realizar la sincronización de los datos cuando el sistema opera en carga normal. 
 
 
 # Escenario D – Procesamiento de eventos Pub/Sub
@@ -358,7 +357,7 @@ se evidencia que todas las solicitudes fueron procesadas correctamente.
 | Solicitudes por minuto | ~27.4 req/m |
 | Error %   | ~0% |
  
-Sin embargo, esto no responde a nuestra métrica de sync de tiempo de consumo < 500ms. Para esto, se deben analizar los logs del microservicio. Los logs de una solicitud tiene la siguiente forma:
+Sin embargo, esto no responde a nuestra métrica de tiempo de consumo de PubSub < 500ms. Para esto, se deben analizar los logs del microservicio. Los logs de una solicitud tiene la siguiente forma:
 
 ```log
 INFO:src.api.ventas:[METRICS-START] Crear pedido - Timestamp: 2025-09-20T04:28:10.331406 - Request #44
@@ -392,51 +391,50 @@ INFO:src.api.ventas:[METRICS-END] Crear pedido - Latencia total: 132.36ms - Clie
 
 ``` 
 
-Para sacar los tiempos de cada log, se desarrolló un script para obtener los tiempos de respuesta de la capa de persistencia de cada solicitud:
+Para sacar los tiempos de cada log, se desarrolló un script para obtener los tiempos de consumo de la capa de comunicaciones del microservicio de ventas:
 
 ```py
 import re
 import json
 
-# Regex
-start_pattern = re.compile(r"Request\s+#(\d+)")
-persistence_pattern = re.compile(r"\[METRICS-PERSISTENCE\].*Latencia:\s+([\d.]+)ms")
+archivo_logs = "logs_ventas.log"
 
-# Resultados
-results = {}
-current_request = None
+archivo_salida = "estadisticas_d.json"
 
-with open("logs_ventas.log", "r") as logfile:
-    for line in logfile:
-        # Detectar inicio de request
-        start_match = start_pattern.search(line)
-        if start_match:
-            current_request = start_match.group(1)
-            results[current_request] = None  # aún no tenemos latencia
+# Expresión regular para extraer la latencia del evento
+patron_evento = re.compile(r"\[METRICS-EVENT\].*Latencia:\s*([\d.]+)ms")
 
-        # Detectar latencia de persistencia
-        if current_request:
-            persistence_match = persistence_pattern.search(line)
-            if persistence_match:
-                results[current_request] = float(persistence_match.group(1))
+# Lista donde se guardarán los tiempos de latencia
+tiempos_evento = []
 
-# Calcular estadísticas
-latencies = [lat for lat in results.values() if lat is not None]
-if latencies:
-    stats = {
-        "total_solicitudes":len(latencies) ,
-        "promedio_event_ms": sum(latencies) / len(latencies),
-        "min_event_ms": min(latencies),
-        "max_event_ms": max(latencies)
+# Leer y procesar el archivo de logs
+with open(archivo_logs, "r", encoding="utf-8") as f:
+    for linea in f:
+        match = patron_evento.search(linea)
+        if match:
+            tiempos_evento.append(float(match.group(1)))
+
+# Calcular estadísticas si hay datos
+if tiempos_evento:
+    total_solicitudes = len(tiempos_evento)
+    promedio = sum(tiempos_evento) / total_solicitudes
+    minimo = min(tiempos_evento)
+    maximo = max(tiempos_evento)
+
+    estadisticas = {
+        "total_solicitudes": total_solicitudes,
+        "promedio_event_ms": round(promedio, 2),
+        "min_event_ms": minimo,
+        "max_event_ms": maximo
     }
 
     # Guardar en JSON
-    with open("estadisticas_c.json", "w") as jsonfile:
-        json.dump(stats, jsonfile, indent=4)
+    with open(archivo_salida, "w", encoding="utf-8") as f:
+        json.dump(estadisticas, f, indent=4)
 
-    print("✅ Archivo generado: estadisticas_c.json")
+    print(f"Estadísticas guardadas en {archivo_salida}")
 else:
-    print("⚠️ No se encontraron latencias en los logs")
+    print("No se encontraron métricas de eventos en los logs.")
 ```
 
 Al ejecutar el script de análisis, se obtienen los siguientes resultados:
@@ -444,13 +442,13 @@ Al ejecutar el script de análisis, se obtienen los siguientes resultados:
 ```json
 {
     "total_solicitudes": 100,
-    "promedio_event_ms": 41.0674,
-    "min_event_ms": 9.36,
-    "max_event_ms": 179.25
+    "promedio_event_ms": 42.17,
+    "min_event_ms": 20.92,
+    "max_event_ms": 91.18
 }
 ```
-Donde se evidencia que el tiempo promedio de la sincronización es de 41ms, y el tiempo máximo es de 179ms.
 
+Donde se evidencia que el tiempo promedio de la sincronización es de 42ms, y el tiempo máximo es de 91ms.
 
 ## Impacto arquitectura y conclusiones
 Este escenario afecta principalmente al **microservicio de Ventas**, en su **Command side** (creación de pedidos).  
@@ -459,7 +457,7 @@ Al tener un **patrón CQRS**, el flujo de “crear pedido” involucra:
 2. **Repositorio de comandos + PostgreSQL (escritura)** registra el pedido.  
 3. **Eventos de confirmación** se propagan vía Pub/Sub para actualizar la base de consultas.  
 
-Bajo carga normal, se evidenció que los tiempos de sincronización de la base de datos son los adecuados, ya que están por debajo de 300ms.
+Bajo carga normal, se evidenció que los tiempos de consumo de PubSub son los adecuados, ya que están por debajo del objetivo de 500ms.
 
-**Conclusión:** El sistema mostró **comportamiento normal y tiempos de sincronización adecuados** en condiciones de carga normal, con latencias inferiores a 200ms, las cuales son aceptables ya que el umbral objetivo de 300ms. Esto indica que el la replicación de la base de datos es funciona adecuandamente para realizar la sincronización de los datos cuando el sistema opera en carga normal. 
+**Conclusión:** El sistema mostró **comportamiento normal y tiempos de consumo adecuados** en condiciones de carga normal, con latencias inferiores a 100ms, las cuales son aceptables ya que el umbral objetivo de 500ms. Esto indica que el consumo de mensajes en PubSub funciona adecuandamente para realizar la comunicación de los datos entre microservicios cuando el sistema opera en carga normal. 
 
