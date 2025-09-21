@@ -448,7 +448,7 @@ Al ejecutar el script de análisis, se obtienen los siguientes resultados:
 }
 ```
 
-Donde se evidencia que el tiempo promedio de la sincronización es de 42ms, y el tiempo máximo es de 91ms.
+Donde se evidencia que el tiempo promedio del consume de mensajes es de 42ms, y el tiempo máximo es de 91ms.
 
 ## Impacto arquitectura y conclusiones
 Este escenario afecta principalmente al **microservicio de Ventas**, en su **Command side** (creación de pedidos).  
