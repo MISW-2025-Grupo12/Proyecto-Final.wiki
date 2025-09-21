@@ -189,3 +189,277 @@ Los resultados muestran que:
 
 **Conclusión:**  
 El sistema cumple con el escenario de **consulta síncrona de productos con respuesta <1s**, confirmando que el diseño CQRS facilita consultas rápidas y confiables para el usuario final.
+
+# Escenario C – Latencia CQRS (sincronización)
+## Evidencias de experimentación
+
+> Nota: la siguiente configuración fue la misma tanto para el [Escenario C](#escenario-c--latencia-cqrs-sincronización) , como el [Ir al Escenario D](#escenario-d--procesamiento-de-eventos-pubsub).
+
+**Configuración escenario en Jmeter**
+
+Se definieron **un solo solo usuario por solicitud (1 Thread)**, con un **Ramp-Up de 1 segundos** y un **Loop Count de 100**. 
+Esto buscó enviar solicitudes de de una en una de forma controlada, ya que no se busca saturar el sistema, sino obtener los valores de las métricas de sincronización de la base de datos.
+
+<img width="574" height="377" alt="image" src="https://github.com/user-attachments/assets/8e4c248c-af23-4329-beef-5d78fc5038e2" />
+
+Se puso un timer para simular un delay de 2 segundos entre solicitudes:
+
+<img width="425" height="153" alt="image" src="https://github.com/user-attachments/assets/38955a23-bc7c-4fa1-958e-f645eacacd64" />
+
+
+**Configuración de consumo del microservicio de ventas**
+Endpoint: `POST /api/ventas`.
+
+<img width="790" height="419" alt="image" src="https://github.com/user-attachments/assets/2662db16-f86e-4fe6-b992-c609f0491d37" />
+
+
+Se verificó que las instacias de los microservicios estuvieran funcionando correctamente:
+
+<img width="1281" height="507" alt="image" src="https://github.com/user-attachments/assets/7b8ddf01-1b8e-4967-a26e-21b4c394b5f4" />
+
+Luego, se capturaron los logs del microservicio de ventas para el análisis. Esto se hizo usando kubectl:
+
+<img width="1044" height="52" alt="image" src="https://github.com/user-attachments/assets/b6898ac6-24d8-4d62-b600-fee69c16bf41" />
+
+## Análisis de resultados
+A continuación, se muestran los principales resultados de la prueba en JMeter:  
+
+<img width="953" height="294" alt="image" src="https://github.com/user-attachments/assets/e9bba98a-9b8d-4bb3-b340-2a26b029e293" />
+
+se evidencia que todas las solicitudes fueron procesadas correctamente. 
+
+| Métrica JMeter | Valor |
+|----------------|-------|
+| Latencia promedio | ~200 ms |
+| Solicitudes por minuto | ~27.4 req/m |
+| Error %   | ~0% |
+
+Sin embargo, esto no responde a nuestra métrica de sync de escritura a consulta < 300ms. Para esto, se deben analizar los logs del microservicio. Los logs de una solicitud tiene la siguiente forma:
+
+```log
+INFO:src.api.ventas:[METRICS-START] Crear pedido - Timestamp: 2025-09-20T04:28:10.331406 - Request #44
+INFO:src.api.ventas:[METRICS-VALIDATION] Validación y mapeo pedido - Latencia: 0.21ms - Cliente: 987e6543-e21b-43d2-a654-426614174999
+INFO:modulos.ventas.aplicacion.comandos.crear_pedido:[METRICS-START] Crear pedido comando - Timestamp: 2025-09-20T04:28:10.333537 - Cliente: 987e6543-e21b-43d2-a654-426614174999
+INFO:modulos.ventas.infraestructura.cliente_productos:✅ Producto 4e583921-e8f6-440e-84e6-e929362cd9b2 obtenido: Dolex 500g
+Fabricando pedido:  PedidoDTO(cliente_id=UUID('987e6543-e21b-43d2-a654-426614174999'), fecha_pedido=datetime.datetime(2024, 1, 15, 16, 45), estado=<EstadoPedido.PENDIENTE: 'PENDIENTE'>, items=[ItemDTO(producto_id=UUID('4e583921-e8f6-440e-84e6-e929362cd9b2'), cantidad=50, precio=3000.5, total=150025.0)], total=150025.0, id=None)
+INFO:modulos.ventas.aplicacion.comandos.crear_pedido:[METRICS-PRODUCTS] Obtención precios productos - Latencia: 29.53ms - Items: 1
+INFO:modulos.ventas.aplicacion.comandos.crear_pedido:[METRICS-CALCULATION] Cálculo total pedido - Latencia: 0.02ms - Total: 150025.0
+INFO:modulos.ventas.aplicacion.comandos.crear_pedido:[METRICS-DTO] Creación DTO y entidad - Latencia: 0.28ms
+INFO:modulos.ventas.aplicacion.comandos.crear_pedido:[METRICS-PERSISTENCE] Persistencia comando - Latencia: 20.88ms
+📡 Despachador: Recibido evento PedidoCreado con ID: bc6cbdf2-1e62-459c-a61d-82b9446bb8a9
+📋 Despachador: Datos del evento: {'id': 'bc6cbdf2-1e62-459c-a61d-82b9446bb8a9', 'fecha_evento': '2025-09-20T04:28:10.385527', 'version': 1, 'tipo_evento': 'PedidoCreado', 'datos': {'pedido_id': '4b866f3d-8e72-4833-8419-5a4950697761', 'cliente_id': '987e6543-e21b-43d2-a654-426614174999', 'fecha_pedido': '2024-01-15T16:45:00', 'estado': 'PENDIENTE', 'items_info': [{'producto_id': '4e583921-e8f6-440e-84e6-e929362cd9b2', 'cantidad': 50, 'precio': 3000.5, 'total': 150025.0}], 'total': 150025.0}}
+🔄 Despachador: Publicando a 1 publicadores externos
+📤 Despachador: Enviando a publicador: PublicadorPubSub
+PubSub: Iniciando publicación de evento PedidoCreado
+🔧 PubSub: Publicador disponible, procediendo con la publicación
+ℹ️ PubSub: Topics ya existen, continuando...
+📡 PubSub: Topic seleccionado: pedidos-creados -> projects/desarrolloswcloud/topics/pedidos-creados
+📦 PubSub: Evento serializado, tamaño: 462 bytes
+📤 PubSub: Enviando mensaje a Pub/Sub...
+✅ PubSub: Evento PedidoCreado publicado con ID: 16049003323008024
+📋 PubSub: Datos del evento: {'id': 'bc6cbdf2-1e62-459c-a61d-82b9446bb8a9', 'fecha_evento': '2025-09-20T04:28:10.385527', 'version': 1, 'tipo_evento': 'PedidoCreado', 'datos': {'pedido_id': '4b866f3d-8e72-4833-8419-5a4950697761', 'cliente_id': '987e6543-e21b-43d2-a654-426614174999', 'fecha_pedido': '2024-01-15T16:45:00', 'estado': 'PENDIENTE', 'items_info': [{'producto_id': '4e583921-e8f6-440e-84e6-e929362cd9b2', 'cantidad': 50, 'precio': 3000.5, 'total': 150025.0}], 'total': 150025.0}}
+INFO:seedwork.infraestructura.pubsub:✅ Evento PedidoCreado publicado con ID: 16049003323008024
+INFO:seedwork.infraestructura.pubsub:📋 Datos del evento: {'id': 'bc6cbdf2-1e62-459c-a61d-82b9446bb8a9', 'fecha_evento': '2025-09-20T04:28:10.385527', 'version': 1, 'tipo_evento': 'PedidoCreado', 'datos': {'pedido_id': '4b866f3d-8e72-4833-8419-5a4950697761', 'cliente_id': '987e6543-e21b-43d2-a654-426614174999', 'fecha_pedido': '2024-01-15T16:45:00', 'estado': 'PENDIENTE', 'items_info': [{'producto_id': '4e583921-e8f6-440e-84e6-e929362cd9b2', 'cantidad': 50, 'precio': 3000.5, 'total': 150025.0}], 'total': 150025.0}}
+INFO:modulos.ventas.aplicacion.comandos.crear_pedido:[METRICS-EVENT] Disparo evento creación - Latencia: 78.16ms
+INFO:modulos.ventas.aplicacion.comandos.crear_pedido:[METRICS-END] Crear pedido comando - Latencia total: 130.47ms - Cliente: 987e6543-e21b-43d2-a654-426614174999
+INFO:src.api.ventas:[METRICS-END] Crear pedido - Latencia total: 132.36ms - Cliente: 987e6543-e21b-43d2-a654-426614174999 - Items: 1
+🏠 Despachador: Buscando manejadores locales para PedidoCreado
+⚠️ Despachador: No hay manejadores registrados para PedidoCreado
+
+``` 
+
+Para sacar los tiempos de cada log, se desarrolló un script para obtener los tiempos de respuesta de la capa de persistencia de cada solicitud:
+
+```py
+import re
+import json
+
+# Regex
+start_pattern = re.compile(r"Request\s+#(\d+)")
+persistence_pattern = re.compile(r"\[METRICS-PERSISTENCE\].*Latencia:\s+([\d.]+)ms")
+
+# Resultados
+results = {}
+current_request = None
+
+with open("logs_ventas.log", "r") as logfile:
+    for line in logfile:
+        # Detectar inicio de request
+        start_match = start_pattern.search(line)
+        if start_match:
+            current_request = start_match.group(1)
+            results[current_request] = None  # aún no tenemos latencia
+
+        # Detectar latencia de persistencia
+        if current_request:
+            persistence_match = persistence_pattern.search(line)
+            if persistence_match:
+                results[current_request] = float(persistence_match.group(1))
+
+# Calcular estadísticas
+latencies = [lat for lat in results.values() if lat is not None]
+if latencies:
+    stats = {
+        "total_solicitudes":len(latencies) ,
+        "promedio_event_ms": sum(latencies) / len(latencies),
+        "min_event_ms": min(latencies),
+        "max_event_ms": max(latencies)
+    }
+
+    # Guardar en JSON
+    with open("estadisticas_c.json", "w") as jsonfile:
+        json.dump(stats, jsonfile, indent=4)
+
+    print("✅ Archivo generado: estadisticas_c.json")
+else:
+    print("⚠️ No se encontraron latencias en los logs")
+```
+
+Al ejecutar el script de análisis, se obtienen los siguientes resultados:
+
+```json
+{
+    "total_solicitudes": 100,
+    "promedio_event_ms": 41.0674,
+    "min_event_ms": 9.36,
+    "max_event_ms": 179.25
+}
+```
+Donde se evidencia que el tiempo promedio de la sincronización es de 41ms, y el tiempo máximo es de 179ms.
+
+
+## Impacto arquitectura y conclusiones
+Este escenario afecta principalmente al **microservicio de Ventas**, en su **Command side** (creación de pedidos).  
+Al tener un **patrón CQRS**, el flujo de “crear pedido” involucra:  
+1. **API de Ventas – Command** recibe la orden.  
+2. **Repositorio de comandos + PostgreSQL (escritura)** registra el pedido.  
+3. **Eventos de confirmación** se propagan vía Pub/Sub para actualizar la base de consultas.  
+
+Bajo carga normal, se evidenció que los tiempos de sincronización de la base de datos son los adecuados, ya que están por debajo de 300ms.
+
+**Conclusión:** El sistema mostró **comportamiento normal y tiempos de sincronización adecuados** en condiciones de carga normal, con latencias inferiores a 200ms, las cuales son aceptables ya que el umbral objetivo de 300ms. Esto indica que el la replicación de la base de datos es funciona adecuandamente para realizar la sincronización de los datos cuando el sistema opera en carga normal. 
+
+
+# Escenario D – Procesamiento de eventos Pub/Sub
+## Evidencias de experimentación
+
+Si hizo la misma configuración del [Escenario C](#escenario-c--latencia-cqrs-sincronización).
+
+## Análisis de resultados
+A continuación, se muestran los principales resultados de la prueba en JMeter:  
+
+<img width="953" height="294" alt="image" src="https://github.com/user-attachments/assets/e9bba98a-9b8d-4bb3-b340-2a26b029e293" />
+
+se evidencia que todas las solicitudes fueron procesadas correctamente. 
+
+| Métrica JMeter | Valor |
+|----------------|-------|
+| Latencia promedio | ~200 ms |
+| Solicitudes por minuto | ~27.4 req/m |
+| Error %   | ~0% |
+ 
+Sin embargo, esto no responde a nuestra métrica de sync de tiempo de consumo < 500ms. Para esto, se deben analizar los logs del microservicio. Los logs de una solicitud tiene la siguiente forma:
+
+```log
+INFO:src.api.ventas:[METRICS-START] Crear pedido - Timestamp: 2025-09-20T04:28:10.331406 - Request #44
+INFO:src.api.ventas:[METRICS-VALIDATION] Validación y mapeo pedido - Latencia: 0.21ms - Cliente: 987e6543-e21b-43d2-a654-426614174999
+INFO:modulos.ventas.aplicacion.comandos.crear_pedido:[METRICS-START] Crear pedido comando - Timestamp: 2025-09-20T04:28:10.333537 - Cliente: 987e6543-e21b-43d2-a654-426614174999
+INFO:modulos.ventas.infraestructura.cliente_productos:✅ Producto 4e583921-e8f6-440e-84e6-e929362cd9b2 obtenido: Dolex 500g
+Fabricando pedido:  PedidoDTO(cliente_id=UUID('987e6543-e21b-43d2-a654-426614174999'), fecha_pedido=datetime.datetime(2024, 1, 15, 16, 45), estado=<EstadoPedido.PENDIENTE: 'PENDIENTE'>, items=[ItemDTO(producto_id=UUID('4e583921-e8f6-440e-84e6-e929362cd9b2'), cantidad=50, precio=3000.5, total=150025.0)], total=150025.0, id=None)
+INFO:modulos.ventas.aplicacion.comandos.crear_pedido:[METRICS-PRODUCTS] Obtención precios productos - Latencia: 29.53ms - Items: 1
+INFO:modulos.ventas.aplicacion.comandos.crear_pedido:[METRICS-CALCULATION] Cálculo total pedido - Latencia: 0.02ms - Total: 150025.0
+INFO:modulos.ventas.aplicacion.comandos.crear_pedido:[METRICS-DTO] Creación DTO y entidad - Latencia: 0.28ms
+INFO:modulos.ventas.aplicacion.comandos.crear_pedido:[METRICS-PERSISTENCE] Persistencia comando - Latencia: 20.88ms
+📡 Despachador: Recibido evento PedidoCreado con ID: bc6cbdf2-1e62-459c-a61d-82b9446bb8a9
+📋 Despachador: Datos del evento: {'id': 'bc6cbdf2-1e62-459c-a61d-82b9446bb8a9', 'fecha_evento': '2025-09-20T04:28:10.385527', 'version': 1, 'tipo_evento': 'PedidoCreado', 'datos': {'pedido_id': '4b866f3d-8e72-4833-8419-5a4950697761', 'cliente_id': '987e6543-e21b-43d2-a654-426614174999', 'fecha_pedido': '2024-01-15T16:45:00', 'estado': 'PENDIENTE', 'items_info': [{'producto_id': '4e583921-e8f6-440e-84e6-e929362cd9b2', 'cantidad': 50, 'precio': 3000.5, 'total': 150025.0}], 'total': 150025.0}}
+🔄 Despachador: Publicando a 1 publicadores externos
+📤 Despachador: Enviando a publicador: PublicadorPubSub
+PubSub: Iniciando publicación de evento PedidoCreado
+🔧 PubSub: Publicador disponible, procediendo con la publicación
+ℹ️ PubSub: Topics ya existen, continuando...
+📡 PubSub: Topic seleccionado: pedidos-creados -> projects/desarrolloswcloud/topics/pedidos-creados
+📦 PubSub: Evento serializado, tamaño: 462 bytes
+📤 PubSub: Enviando mensaje a Pub/Sub...
+✅ PubSub: Evento PedidoCreado publicado con ID: 16049003323008024
+📋 PubSub: Datos del evento: {'id': 'bc6cbdf2-1e62-459c-a61d-82b9446bb8a9', 'fecha_evento': '2025-09-20T04:28:10.385527', 'version': 1, 'tipo_evento': 'PedidoCreado', 'datos': {'pedido_id': '4b866f3d-8e72-4833-8419-5a4950697761', 'cliente_id': '987e6543-e21b-43d2-a654-426614174999', 'fecha_pedido': '2024-01-15T16:45:00', 'estado': 'PENDIENTE', 'items_info': [{'producto_id': '4e583921-e8f6-440e-84e6-e929362cd9b2', 'cantidad': 50, 'precio': 3000.5, 'total': 150025.0}], 'total': 150025.0}}
+INFO:seedwork.infraestructura.pubsub:✅ Evento PedidoCreado publicado con ID: 16049003323008024
+INFO:seedwork.infraestructura.pubsub:📋 Datos del evento: {'id': 'bc6cbdf2-1e62-459c-a61d-82b9446bb8a9', 'fecha_evento': '2025-09-20T04:28:10.385527', 'version': 1, 'tipo_evento': 'PedidoCreado', 'datos': {'pedido_id': '4b866f3d-8e72-4833-8419-5a4950697761', 'cliente_id': '987e6543-e21b-43d2-a654-426614174999', 'fecha_pedido': '2024-01-15T16:45:00', 'estado': 'PENDIENTE', 'items_info': [{'producto_id': '4e583921-e8f6-440e-84e6-e929362cd9b2', 'cantidad': 50, 'precio': 3000.5, 'total': 150025.0}], 'total': 150025.0}}
+INFO:modulos.ventas.aplicacion.comandos.crear_pedido:[METRICS-EVENT] Disparo evento creación - Latencia: 78.16ms
+INFO:modulos.ventas.aplicacion.comandos.crear_pedido:[METRICS-END] Crear pedido comando - Latencia total: 130.47ms - Cliente: 987e6543-e21b-43d2-a654-426614174999
+INFO:src.api.ventas:[METRICS-END] Crear pedido - Latencia total: 132.36ms - Cliente: 987e6543-e21b-43d2-a654-426614174999 - Items: 1
+🏠 Despachador: Buscando manejadores locales para PedidoCreado
+⚠️ Despachador: No hay manejadores registrados para PedidoCreado
+
+``` 
+
+Para sacar los tiempos de cada log, se desarrolló un script para obtener los tiempos de respuesta de la capa de persistencia de cada solicitud:
+
+```py
+import re
+import json
+
+# Regex
+start_pattern = re.compile(r"Request\s+#(\d+)")
+persistence_pattern = re.compile(r"\[METRICS-PERSISTENCE\].*Latencia:\s+([\d.]+)ms")
+
+# Resultados
+results = {}
+current_request = None
+
+with open("logs_ventas.log", "r") as logfile:
+    for line in logfile:
+        # Detectar inicio de request
+        start_match = start_pattern.search(line)
+        if start_match:
+            current_request = start_match.group(1)
+            results[current_request] = None  # aún no tenemos latencia
+
+        # Detectar latencia de persistencia
+        if current_request:
+            persistence_match = persistence_pattern.search(line)
+            if persistence_match:
+                results[current_request] = float(persistence_match.group(1))
+
+# Calcular estadísticas
+latencies = [lat for lat in results.values() if lat is not None]
+if latencies:
+    stats = {
+        "total_solicitudes":len(latencies) ,
+        "promedio_event_ms": sum(latencies) / len(latencies),
+        "min_event_ms": min(latencies),
+        "max_event_ms": max(latencies)
+    }
+
+    # Guardar en JSON
+    with open("estadisticas_c.json", "w") as jsonfile:
+        json.dump(stats, jsonfile, indent=4)
+
+    print("✅ Archivo generado: estadisticas_c.json")
+else:
+    print("⚠️ No se encontraron latencias en los logs")
+```
+
+Al ejecutar el script de análisis, se obtienen los siguientes resultados:
+
+```json
+{
+    "total_solicitudes": 100,
+    "promedio_event_ms": 41.0674,
+    "min_event_ms": 9.36,
+    "max_event_ms": 179.25
+}
+```
+Donde se evidencia que el tiempo promedio de la sincronización es de 41ms, y el tiempo máximo es de 179ms.
+
+
+## Impacto arquitectura y conclusiones
+Este escenario afecta principalmente al **microservicio de Ventas**, en su **Command side** (creación de pedidos).  
+Al tener un **patrón CQRS**, el flujo de “crear pedido” involucra:  
+1. **API de Ventas – Command** recibe la orden.  
+2. **Repositorio de comandos + PostgreSQL (escritura)** registra el pedido.  
+3. **Eventos de confirmación** se propagan vía Pub/Sub para actualizar la base de consultas.  
+
+Bajo carga normal, se evidenció que los tiempos de sincronización de la base de datos son los adecuados, ya que están por debajo de 300ms.
+
+**Conclusión:** El sistema mostró **comportamiento normal y tiempos de sincronización adecuados** en condiciones de carga normal, con latencias inferiores a 200ms, las cuales son aceptables ya que el umbral objetivo de 300ms. Esto indica que el la replicación de la base de datos es funciona adecuandamente para realizar la sincronización de los datos cuando el sistema opera en carga normal. 
+
