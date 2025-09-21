@@ -52,10 +52,10 @@ A continuación, se muestran los principales resultados de la prueba bajo esta c
 
 | Métrica JMeter | Valor |
 |----------------|-------|
-| Average        | ~8500 ms |
-| 95% Line       | ~25000 ms |
-| Throughput     | ~9.3 req/s |
-| Error %        | ~47% |
+| Latencia promedio | ~8500 ms |
+| Latencia p95 | ~25000 ms |
+| Solicitudes por minuto | ~558 req/m |
+| Error %   | ~47% |
 
 ## Impacto arquitectura y conclusiones
 Este escenario afecta principalmente al **microservicio de Ventas**, en su **Command side** (creación de pedidos).  
@@ -91,9 +91,9 @@ A continuación, se muestran los principales resultados de la prueba bajo esta c
 
 | Métrica JMeter | Valor |
 |----------------|-------|
-| Average        | ~1920 ms |
-| 95% Line       | ~3900 ms |
-| Throughput     | ~29 req/min |
+| Latencia promedio       | ~1920 ms |
+| Latencia P95      | ~3900 ms |
+| Solicitudes por minuto     | ~29 req/min |
 | Error %        | ~7.6% |
 
 ## Impacto arquitectura y conclusiones
@@ -109,7 +109,7 @@ Bajo esta carga, los hallazgos fueron:
 - Sin embargo, se registró un **7.6% de errores**, lo que sugiere que algunos pedidos no fueron procesados de forma consistente bajo esta presión continua.  
 - Es probable que los **recursos de los pods** y la **sincronización con PostgreSQL** empiecen a presentar saturación cuando el tráfico sostenido se prolonga.  
 
-**Conclusión:** El sistema mostró un desempeño razonable bajo carga sostenida, con latencias dentro de un rango aceptable para la mayoría de las solicitudes, aunque con un nivel de errores no despreciable (~8%). Esto indica que con ajustes de escalado y optimización en la per 
+**Conclusión:** El sistema mostró un desempeño razonable bajo carga sostenida, con latencias dentro de un rango aceptable para la mayoría de las solicitudes, aunque con un nivel de errores no despreciable (~8%). Esto indica que con ajustes de escalado y optimización en la persistencia (PostgreSQL) y en la capacidad de respuesta de los pods de ventas, la arquitectura podría cumplir consistentemente con el umbral de latencia definido.
 
 ## **Carga excesiva en muy corto tiempo**
 
@@ -147,7 +147,7 @@ La sobrecarga generada por la avalancha de requests disparó errores y reinicios
 # Escenario B - Consulta de productos
 ## Evidencias de experimentación
 **Configuración escenario en Jmeter**
-Se definieron **30 usuarios concurrentes**, con un **Ramp-Up de 10 segundos** y un **Loop Count de 5**.  
+Se definieron **120 usuarios concurrentes**, con un **Ramp-Up de 50 segundos** y un **Loop Count = infinto**.  
 Esto buscó simular un escenario moderado de consultas repetitivas a productos, manteniendo cierta concurrencia sostenida en el tiempo. 
 
 <img width="553" height="450" alt="image" src="https://github.com/user-attachments/assets/a660bb64-fae6-4004-ae43-8ed1b0d0b193" />
@@ -169,11 +169,9 @@ A continuación se presentan los principales resultados del experimento de consu
 
 | Métrica JMeter | Valor aproximado |
 |----------------|------------------|
-| Average        | ~112 ms |
-| Median         | ~111 ms |
-| Desviación     | ~7 ms |
-| 90% Line       | ~124 ms |
-| Throughput     | ~29 req/min |
+| Latencia promedio       | ~112 ms |
+| Latencia P90     | ~124 ms |
+| Solicitudes por minuto   | ~29 req/min |
 | Error %        | 0% |
 
 ## Impacto arquitectura y conclusiones
