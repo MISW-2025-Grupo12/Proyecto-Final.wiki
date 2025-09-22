@@ -38,4 +38,4 @@
 * [Versión final prototipo](Prototipo-versión-Web-y-Móvil)
 * [Resultados finales experimentación](Resultados-experimentación)
 * [Documento arquitectura ajustado](Documento-de-Arquitectura)
-* [Tablero del proyecto](https://4501-medi-supply.atlassian.net/jira/software/projects/SCRUM/boards/1)
+* [Versión Inicial del Plan de Trabajo](Versión-Inicial-Plan-de-Trabajo)
