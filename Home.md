@@ -39,3 +39,4 @@
 * [Resultados finales experimentación](Resultados-experimentación)
 * [Documento arquitectura ajustado](Documento-de-Arquitectura)
 * [Versión Inicial del Plan de Trabajo](Versión-Inicial-Plan-de-Trabajo)
+* [Versión Inicial del detalle de Historias de Usuario](https://4501-medi-supply.atlassian.net/jira/software/projects/SCRUM/list?direction=ASC&filter=Sprint%20%3D%20%22Sprint%201%22&sortBy=customfield_10020)
