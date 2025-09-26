@@ -41,3 +41,6 @@
 * [Versión Inicial del Plan de Trabajo](Versión-Inicial-Plan-de-Trabajo)
 * [Versión Inicial del detalle de Historias de Usuario](https://4501-medi-supply.atlassian.net/jira/software/projects/SCRUM/list?direction=ASC&filter=Sprint%20%3D%20%22Sprint%201%22&sortBy=customfield_10020)
 * [Tablero de Proyecto](https://4501-medi-supply.atlassian.net/jira/software/projects/SCRUM/boards/1)
+
+# Semana 8
+* [Lecciones aprendidas](https://github.com/MISW-2025-Grupo12/Proyecto-Final/wiki/Lecciones-aprendidas)
