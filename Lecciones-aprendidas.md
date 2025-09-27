@@ -1,4 +1,4 @@
-* El diseño y ejecución de experimentos, fundamentados en hipótesis alineadas con el nivel de incertidumbre existente, aporta mayor claridad y orientación al desarrollo del proyecto.
+* El diseño y ejecución de experimentos, fundamentados en hipótesis alineadas con el nivel de incertidumbre existente, aporta mayor claridad y orientación al desarrollo del proyecto. 
 * No siempre se realizaron reuniones de seguimiento lo cual incurrió en retrabajos por falta de coordinación. Mantener las reuniones es primordial para tener un equipo coordinado y una ejecución eficiente del proyecto.
 * En ocasiones el trabajo se acumuló al final de la semana lo cual resultaba más agotador para el equipo. Realizar pequeños avances durante la semana es más productivo y genera mejores resultados, además brinda espacio para solucionar errores o incidentes no previstos.
 * Se generaron dependencias en algunas tareas que con una planeación correcta pudieron haberse evitado.
