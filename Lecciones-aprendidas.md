@@ -2,3 +2,4 @@
 * No siempre se realizaron reuniones de seguimiento lo cual incurrió en retrabajos por falta de coordinación. Mantener las reuniones es primordial para tener un equipo coordinado y una ejecución eficiente del proyecto.
 * En ocasiones el trabajo se acumuló al final de la semana lo cual resultaba más agotador para el equipo. Realizar pequeños avances durante la semana es más productivo y genera mejores resultados, además brinda espacio para solucionar errores o incidentes no previstos.
 * Se generaron dependencias en algunas tareas que con una planeación correcta pudieron haberse evitado.
+* Apoyarse en el usuario (Tutor) para comprender sus necesidades permitió aclarar las dudas del equipo en momentos de incertidumbre y enriqueció el diseño de la aplicación. Para la Fase 2 del proyecto este punto va a ser aún más primordial. 
