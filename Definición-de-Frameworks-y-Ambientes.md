@@ -28,5 +28,6 @@
 
 ## CI/CD
 * GitHub Actions
+* Service Account GCP
 * Artifact Registry GCP
 * Kubectl de GKE GCP
