@@ -1,0 +1,2 @@
+### Tecnologías para CI/CD
+Vamos a utilizar Github Actions y una cuenta de servicio de GCP que nos va a permitir crear y desplegar imágenes de docker y actualizarlas en el clúster de GKE. https://github.com/MISW-2025-Grupo12/Proyecto-Final/wiki/Definici%C3%B3n-de-Frameworks-y-Ambientes#cicd
