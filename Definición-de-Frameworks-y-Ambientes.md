@@ -25,3 +25,8 @@
 ## Ambientes 
 * Staging / QA (Opcional)
 * Producción
+
+## CI/CD
+* GitHub Actions
+* Artifact Registry GCP
+* Kubectl de GKE GCP
