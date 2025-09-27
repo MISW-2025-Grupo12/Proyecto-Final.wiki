@@ -41,4 +41,4 @@ Vamos a utilizar Github Actions y una cuenta de servicio de GCP que nos va a per
 * Producción
 
 ## Guía de usuario 
-[Guia de Usuario.pdf](https://github.com/user-attachments/files/22576307/Guia.de.Usuario.pdf)
+[Guia de Usuario](https://uniandes-my.sharepoint.com/:w:/g/personal/jn_malagon_uniandes_edu_co/EWEKtvd1ttxLr4HxZJsR7oIBij5K95OGP1Ip8Z_nID5SBQ?e=Nnu79D)
