@@ -43,4 +43,8 @@
 * [Tablero de Proyecto](https://4501-medi-supply.atlassian.net/jira/software/projects/SCRUM/boards/1)
 
 # Semana 8
+* [Documento Final de Arquitectura](Documento-Final-de-Arquitectura)
+* [Historias de Usuario Detalladas Sprint 1](https://4501-medi-supply.atlassian.net/jira/software/projects/SCRUM/list?filter=Sprint%20%3D%20%22Sprint%201%22&sortBy=customfield_10020&direction=ASC)
+* [Presentación del prototipo web/móvil final](Presentación-del-prototipo-web/movil-final)
 * [Lecciones aprendidas](https://github.com/MISW-2025-Grupo12/Proyecto-Final/wiki/Lecciones-aprendidas)
+* [Plan de trabajo y tablero](https://4501-medi-supply.atlassian.net/jira/software/projects/SCRUM/boards/1)
