@@ -1,6 +1,10 @@
 ## Prototipo final WEB
 
+[Ir al prototipo](https://www.figma.com/proto/RsX2kagez0yRlVTRrA3iuE/Mockups-MediSupply?node-id=136-2057&p=f&t=IuYT232hDUVXqxwV-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=136%3A2057&show-proto-sidebar=1)
+
 ## Prototipo final Móvil
+
+[Ir al prototipo](https://www.figma.com/proto/RsX2kagez0yRlVTRrA3iuE/Mockups-MediSupply?node-id=25-19022&p=f&t=Xlq5sA6sJLkipjf9-1&scaling=min-zoom&content-scaling=fixed&page-id=3%3A2&starting-point-node-id=25%3A19022&show-proto-sidebar=1)
 
 ## Documentación técnica
 
