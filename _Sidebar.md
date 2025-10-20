@@ -1,13 +1,24 @@
 # Grupo 12
 
-## [Semana 1](https://github.com/MISW-2025-Grupo12/Proyecto-Final/wiki#semana-1)
-* [Tablero de Proyecto](https://4501-medi-supply.atlassian.net/jira/software/projects/SCRUM/summary)
+***
+
+# Proyecto Final 2
+## Sprint 1
+* [Flujo de trabajo y versionamiento](Flujo-de-trabajo-y-versionamiento) 
+* [Retrospectiva Sprint 1](Retrospectiva-Sprint-1)
+
+
+***
+# Proyecto Final 1
+## Semana 1
+* [Tablero del proyecto](https://4501-medi-supply.atlassian.net/jira/software/projects/SCRUM/summary)
 * [Acta de constitución del proyecto](https://uniandes-my.sharepoint.com/:w:/g/personal/jn_malagon_uniandes_edu_co/EfNyCQstCLtNtZI6_GYoQwcBkBgCJmBefAKhoV2TPHaHtw?e=aKpG0I)
-## [Semana 2](https://github.com/MISW-2025-Grupo12/Proyecto-Final/wiki#semana-2)
+
+## Semana 2
 * [Documento de alcance](https://uniandes-my.sharepoint.com/:b:/g/personal/jn_malagon_uniandes_edu_co/ERmGhZUGS69Hs84U_KWZscQBEoTR9YR5JmoFBEEGV4BaIQ?e=EZeYko) Requiere Acceso Uniandes
-* [Hoja de trabajo](https://github.com/MISW-2025-Grupo12/Proyecto-Final/wiki/Hoja-de-trabajo)
-* [Estrategia de pruebas](https://uniandes-my.sharepoint.com/:b:/g/personal/jn_malagon_uniandes_edu_co/EaYuUNg5bS9LjmuFNBx7SrMBXIBH4jWR2bd_MzGG8pPqCg?e=psIwSo)
-* [Visión de arquitectura](https://github.com/MISW-2025-Grupo12/Proyecto-Final/wiki/Vision-Arquitectura)
+* [Hoja de trabajo](Hoja-de-trabajo)
+* [Estrategia de pruebas](https://uniandes-my.sharepoint.com/:b:/g/personal/jn_malagon_uniandes_edu_co/EaYuUNg5bS9LjmuFNBx7SrMBXIBH4jWR2bd_MzGG8pPqCg?e=uSBZIF) Requiere Acceso Uniandes
+* [Visión de arquitectura](./Vision-Arquitectura)
 
 ## Semana 3
 * [Escenarios de Calidad - ASR del Equipo](https://github.com/MISW-2025-Grupo12/Proyecto-Final/wiki/Hoja-de-trabajo#4-requisitos-de-calidad)
@@ -42,3 +53,10 @@
 * [Versión Inicial del Plan de Trabajo](Versión-Inicial-Plan-de-Trabajo)
 * [Versión Inicial del detalle de Historias de Usuario](https://4501-medi-supply.atlassian.net/jira/software/projects/SCRUM/list?direction=ASC&filter=Sprint%20%3D%20%22Sprint%201%22&sortBy=customfield_10020)
 * [Tablero de Proyecto](https://4501-medi-supply.atlassian.net/jira/software/projects/SCRUM/boards/1)
+
+## Semana 8
+* [Documento Final de Arquitectura](Documento-Final-de-Arquitectura)
+* [Historias de Usuario Detalladas Sprint 1](https://4501-medi-supply.atlassian.net/jira/software/projects/SCRUM/list?filter=Sprint%20%3D%20%22Sprint%201%22&sortBy=customfield_10020&direction=ASC)
+* [Presentación del prototipo web/móvil final](Presentación-del-prototipo-web/movil-final)
+* [Lecciones aprendidas](https://github.com/MISW-2025-Grupo12/Proyecto-Final/wiki/Lecciones-aprendidas)
+* [Plan de trabajo y tablero](https://4501-medi-supply.atlassian.net/jira/software/projects/SCRUM/boards/1)
