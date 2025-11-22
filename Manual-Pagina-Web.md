@@ -1,7 +1,7 @@
 # Manual de Usuario - MediSupply Web
 ## 📖 Introducción
 
-Este manual proporciona una guía completa para el uso del frontend de MediSupply, una plataforma de gestión de ventas para el sector farmacéutico. El manual está organizado por funcionalidades principales, con capturas de pantalla e instrucciones paso a paso.
+Este manual proporciona una guía completa para el uso del portal Web de MediSupply, una plataforma de gestión de ventas para el sector farmacéutico. El manual está organizado por funcionalidades principales, con capturas de pantalla e instrucciones paso a paso.
 
 ## 📋 Tabla de Contenidos
 
