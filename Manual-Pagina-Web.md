@@ -40,7 +40,7 @@ Para acceder a la plataforma MediSupply, debes iniciar sesión con tus credencia
 
 ## 📝 Crear Cuenta
 
-<img width="659" height="837" alt="image" src="https://github.com/user-attachments/assets/4f0d8a28-f8f5-4fe4-97ca-c7886e4fdc7e" />
+<img alt="image" src="https://github.com/user-attachments/assets/4f0d8a28-f8f5-4fe4-97ca-c7886e4fdc7e" />
 
 Para crear una nueva cuenta en MediSupply, completa el formulario de registro con tus datos personales.
 
@@ -82,7 +82,7 @@ Si ya tienes una cuenta, haz clic en **"¿Ya tienes una cuenta? Iniciar Sesión"
 
 ## 🏠 Dashboard Principal
 
-<img width="1253" height="720" alt="image" src="https://github.com/user-attachments/assets/10aafc9a-aaa5-4590-8af0-0db0853312cf" />
+<img alt="image" src="https://github.com/user-attachments/assets/10aafc9a-aaa5-4590-8af0-0db0853312cf" />
 
 El Dashboard Principal es la página que aparece después de iniciar sesión. Desde aquí puedes acceder a todos los módulos principales del sistema.
 
@@ -130,10 +130,6 @@ El sistema soporta los siguientes roles:
 - **Vendedor**: Gestión de visitas y pedidos
 - **Cliente**: Consulta de pedidos y productos
 - **Repartidor**: Gestión de entregas
-
-### Funcionalidades
-_[Se agregarán detalles con los pantallazos correspondientes]_
-
 ---
 
 ## 📦 Gestión de Productos
@@ -142,7 +138,7 @@ El módulo de Productos te permite gestionar tu inventario, añadir nuevos produ
 
 ### Ver Lista de Productos
 
-<img width="1224" height="905" alt="image" src="https://github.com/user-attachments/assets/a297cc3e-f867-4596-b828-35a8ab2c4675" />
+<img alt="image" src="https://github.com/user-attachments/assets/a297cc3e-f867-4596-b828-35a8ab2c4675" />
 
 Al acceder al módulo de Productos, verás una página con:
 
@@ -179,7 +175,7 @@ Puedes filtrar los productos por:
 
 ### Añadir un Producto
 
-<img width="677" height="658" alt="image" src="https://github.com/user-attachments/assets/e42ffd14-dc61-458b-b4a8-800ff59b98d8" />
+<img alt="image" src="https://github.com/user-attachments/assets/e42ffd14-dc61-458b-b4a8-800ff59b98d8" />
 
 Para registrar un nuevo producto en el sistema:
 
@@ -202,7 +198,7 @@ Para registrar un nuevo producto en el sistema:
 
 ### Añadir una Categoría
 
-<img width="663" height="352" alt="image" src="https://github.com/user-attachments/assets/38524129-8129-4164-8fb3-a9c273ec1f12" />
+<img alt="image" src="https://github.com/user-attachments/assets/38524129-8129-4164-8fb3-a9c273ec1f12" />
 
 Para crear una nueva categoría de productos:
 
@@ -218,7 +214,7 @@ Para crear una nueva categoría de productos:
 
 ### Carga Masiva de Productos
 
-<img width="860" height="631" alt="image" src="https://github.com/user-attachments/assets/019e3a54-3809-4d70-aa5b-a0106c9d5356" />
+<img alt="image" src="https://github.com/user-attachments/assets/019e3a54-3809-4d70-aa5b-a0106c9d5356" />
 
 Para cargar múltiples productos a la vez usando un archivo CSV:
 
@@ -262,7 +258,7 @@ El módulo de Ventas te permite gestionar planes de ventas, programar visitas a 
 
 ### Dashboard Principal de Ventas
 
-<img width="993" height="912" alt="image" src="https://github.com/user-attachments/assets/80b5739e-35f5-4b2a-b1c6-2fad88336460" />
+<img alt="image" src="https://github.com/user-attachments/assets/80b5739e-35f5-4b2a-b1c6-2fad88336460" />
 
 Al acceder al módulo de Ventas, verás el dashboard principal con las siguientes opciones:
 
@@ -323,7 +319,7 @@ El panel incluye varios gráficos que visualizan diferentes aspectos de las vent
    - Te ayuda a identificar los productos más vendidos.
    - Los valores se muestran en pesos colombianos.
 
-<img width="997" height="820" alt="image" src="https://github.com/user-attachments/assets/5b8b2321-fffb-4d7b-a348-b81e50fc0b17" />
+<img alt="image" src="https://github.com/user-attachments/assets/5b8b2321-fffb-4d7b-a348-b81e50fc0b17" />
 
 #### Usar el Panel de Análisis
 
@@ -340,7 +336,7 @@ El panel incluye varios gráficos que visualizan diferentes aspectos de las vent
 
 ### Ver Lista de Planes de Ventas
 
-<img width="1014" height="353" alt="image" src="https://github.com/user-attachments/assets/b9538918-d5f7-46b7-bf59-4419b15a30f7" />
+<img alt="image" src="https://github.com/user-attachments/assets/b9538918-d5f7-46b7-bf59-4419b15a30f7" />
 
 Para ver todos los planes de ventas existentes:
 
@@ -361,7 +357,7 @@ Para ver todos los planes de ventas existentes:
 
 ### Ver Detalle de un Plan de Ventas
 
-<img width="1003" height="560" alt="image" src="https://github.com/user-attachments/assets/6768cc9b-0907-4e4f-afbf-e1b23d6eeea7" />
+<img alt="image" src="https://github.com/user-attachments/assets/6768cc9b-0907-4e4f-afbf-e1b23d6eeea7" />
 
 Para ver los detalles completos de un plan de ventas específico:
 
@@ -396,7 +392,7 @@ La sección "Visitas Programadas" muestra las visitas organizadas por fecha:
 
 ### Crear un Plan de Ventas
 
-<img width="998" height="782" alt="image" src="https://github.com/user-attachments/assets/a24e2f27-2051-459a-88da-80a35d24417e" />
+<img alt="image" src="https://github.com/user-attachments/assets/a24e2f27-2051-459a-88da-80a35d24417e" />
 
 Un Plan de Ventas te permite organizar múltiples visitas a clientes en un período determinado. Para crear un nuevo plan:
 
@@ -445,7 +441,7 @@ Un Plan de Ventas te permite organizar múltiples visitas a clientes en un perí
 
 ### Ver Reporte de Ventas
 
-<img width="1016" height="638" alt="image" src="https://github.com/user-attachments/assets/54cc9d6e-aa46-4060-bf89-12101366b7e0" />
+<img alt="image" src="https://github.com/user-attachments/assets/54cc9d6e-aa46-4060-bf89-12101366b7e0" />
 
 El Reporte de Ventas te permite consultar las visitas de clientes realizadas o programadas, filtrarlas por fecha y ver información detallada.
 
@@ -495,7 +491,7 @@ En la parte superior del reporte verás un contador que indica cuántas visitas 
 
 ## 🚚 Gestión de Logística
 
-<img width="1004" height="797" alt="image" src="https://github.com/user-attachments/assets/10847a00-9c30-41b2-af39-79892f7a1fad" />
+<img alt="image" src="https://github.com/user-attachments/assets/10847a00-9c30-41b2-af39-79892f7a1fad" />
 
 El módulo de Logística te permite gestionar rutas de entrega, asignar entregas a conductores y visualizar la distribución en un mapa. La página principal está dividida en dos secciones principales.
 
@@ -533,7 +529,7 @@ En la sección "Entregas sin asignar" puedes revisar las entregas pendientes que
 
 ### Crear una Ruta
 
-<img width="1020" height="734" alt="image" src="https://github.com/user-attachments/assets/77dc4262-193a-48eb-bdf8-ed874c9f1174" />
+<img alt="image" src="https://github.com/user-attachments/assets/77dc4262-193a-48eb-bdf8-ed874c9f1174" />
 
 Para crear una nueva ruta de entrega:
 
@@ -554,7 +550,7 @@ Para crear una nueva ruta de entrega:
    - Cada entrega añadida mostrará todos sus detalles.
    - Si deseas quitar una entrega de la ruta, haz clic en el botón **"Quitar de la ruta"** en la tarjeta de la entrega.
 
-<img width="1008" height="814" alt="image" src="https://github.com/user-attachments/assets/8e2fe6cf-5900-4c28-8c71-5fa31ff96e0a" />
+<img alt="image" src="https://github.com/user-attachments/assets/8e2fe6cf-5900-4c28-8c71-5fa31ff96e0a" />
 
 5. **Visualizar en el mapa**:
    - En la sección "Mapa de entregas" verás un mapa de Google Maps integrado.
