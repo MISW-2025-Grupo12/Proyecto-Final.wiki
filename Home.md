@@ -7,6 +7,8 @@
 ## Sprint 2
 * [Retrospectiva Sprint 2](Retrospectiva-Sprint-2)
 
+## Manuales de Usuario
+* [Manual de Página Web](Manual-Pagina-Web)
 
 ***
 # Proyecto Final 1
