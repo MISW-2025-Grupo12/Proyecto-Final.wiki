@@ -13,7 +13,6 @@ Este manual proporciona una guía completa para el uso de la aplicación móvil 
 5. [Gestión de Ventas](#-gestión-de-ventas)
 6. [Gestión de Logística](#-gestión-de-logística)
 7. [Perfil de Usuario](#-perfil-de-usuario)
-8. [Configuración](#-configuración)
 
 ---
 
