@@ -16,6 +16,7 @@
 
 ## Cumplimiento ASRs
 * [Sustentación de cumplimiento ASRs](cumplimiento-asrs)
+* [Diagramas de arquitectura](diagramas-arquitectura)
 
 
 ***
