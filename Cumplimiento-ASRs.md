@@ -51,3 +51,22 @@ A continuación se presenta la sustentación del cumplimiento de los Atributos d
 - La separación en microservicios evita cuellos de botella y permite que cada componente (Usuarios, Productos, Órdenes, etc.) escale de forma independiente.
 - Firebase Hosting escala automáticamente según el tráfico, sin necesidad de aprovisionamiento manual.
 - La arquitectura está preparada para integrar caching distribuido (Redis/Memorystore) en fases posteriores.
+
+---
+
+# Latencia
+
+- La aplicación web Angular es servida a través de **Firebase Hosting**, el cual distribuye el contenido mediante una red global CDN. Esto reduce significativamente la distancia física entre el usuario final y los servidores, mejorando los tiempos de carga iniciales.
+- Los microservicios backend están desplegados en **Google Kubernetes Engine (GKE)** dentro de una región de GCP cercana a la zona horaria de los usuarios objetivo. Esto minimiza la latencia de red al reducir el número de saltos y la distancia entre cliente y servidor.
+- Kubernetes balancea la carga entre múltiples réplicas de cada servicio, evitando saturación y manteniendo tiempos de respuesta constantes incluso bajo alta concurrencia.
+- Todos los servicios utilizan **estructuras de datos optimizadas**, índices adecuados en las bases de datos y modelos de consulta diseñados para minimizar accesos innecesarios. Esto garantiza que las operaciones de lectura y escritura se realicen de manera eficiente.
+- Los microservicios implementan repositorios aislados por dominio y consultas específicas (en lugar de consultas genéricas o excesivamente complejas), reduciendo tiempos de acceso a datos.
+- El sistema utiliza protocolos ligeros como **REST + JSON** y evita sobrecarga en la serialización de datos, contribuyendo a respuestas más rápidas.
+- Procesos repetitivos como la verificación de tokens JWT se apoyan en cachés internos cuando es posible, reduciendo el tiempo de operaciones frecuentes.
+- La arquitectura está preparada para integrar mecanismos adicionales de optimización como:
+  - caching distribuido (Redis/Memorystore),
+  - compresión de respuestas HTTP,
+  - lazy-loading y prefetching en el frontend,
+  si el tráfico o la complejidad de los datos crece.
+
+
