@@ -13,6 +13,7 @@
 
 ## Documentación Técnica
 * [Sustentación de cumplimiento ASRs](cumplimiento-asrs)
+* [Diagramas de arquitectura](diagramas-arquitectura)
 
 ***
 # Proyecto Final 1
