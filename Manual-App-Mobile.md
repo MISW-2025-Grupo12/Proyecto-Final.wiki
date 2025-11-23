@@ -6,14 +6,14 @@ Este manual proporciona una guía completa para el uso de la aplicación móvil 
 
 ## 📋 Tabla de Contenidos
 
-1. [Inicio de Sesión](#inicio-de-sesión)
-2. [Registro](#registro)
-3. [Dashboard Principal](#dashboard-principal)
-4. [Gestión de Productos](#gestión-de-productos)
-5. [Gestión de Ventas](#gestión-de-ventas)
-6. [Gestión de Logística](#gestión-de-logística)
-7. [Perfil de Usuario](#perfil-de-usuario)
-8. [Configuración](#configuración)
+1. [Inicio de Sesión](#-inicio-de-sesión)
+2. [Registro](#-registro)
+3. [Dashboard Principal](#-dashboard-principal)
+4. [Gestión de Productos](#-gestión-de-productos)
+5. [Gestión de Ventas](#-gestión-de-ventas)
+6. [Gestión de Logística](#-gestión-de-logística)
+7. [Perfil de Usuario](#-perfil-de-usuario)
+8. [Configuración](#-configuración)
 
 ---
 
