@@ -11,6 +11,12 @@
 ## Sprint 2
 * [Retrospectiva Sprint 2](Retrospectiva-Sprint-2)
 
+## Manuales de Usuario
+* [Manual de Página Web](Manual-Pagina-Web)
+
+## Cumplimiento ASRs
+* [Sustentación de cumplimiento ASRs](cumplimiento-asrs)
+
 
 ***
 # Proyecto Final 1
