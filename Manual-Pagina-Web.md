@@ -5,15 +5,14 @@ Este manual proporciona una guía completa para el uso del portal Web de MediSup
 
 ## 📋 Tabla de Contenidos
 
-1. [Inicio de Sesión](#inicio-de-sesión)
-2. [Crear Cuenta](#crear-cuenta)
-3. [Dashboard Principal](#dashboard-principal)
-4. [Gestión de Usuarios](#gestión-de-usuarios)
-5. [Gestión de Productos](#gestión-de-productos)
-6. [Gestión de Ventas](#gestión-de-ventas)
-7. [Gestión de Logística](#gestión-de-logística)
-8. [Reportes e Informes](#reportes-e-informes)
-9. [Configuración](#configuración)
+1. [Inicio de Sesión](#-inicio-de-sesión)
+2. [Crear Cuenta](#-crear-cuenta)
+3. [Dashboard Principal](#-dashboard-principal)
+4. [Gestión de Usuarios](#-gestión-de-usuarios)
+5. [Gestión de Productos](#-gestión-de-productos)
+6. [Gestión de Ventas](#-gestión-de-ventas)
+7. [Gestión de Logística](#-gestión-de-logística)
+8. [Reportes e Informes](#-reportes-e-informes)
 
 ---
 
